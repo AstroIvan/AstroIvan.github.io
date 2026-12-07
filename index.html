@@ -14,7 +14,7 @@
 .hero{position:relative;height:100vh;min-height:560px;max-height:1100px;overflow:hidden;display:grid;align-items:end}
 .hero .bg{position:absolute;inset:-4%;background:url(milchstrasse.jpg) center/cover;animation:kb 45s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,1%)}}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1888 0%,#0b0e1800 30%,#0b0e1800 50%,#0b0e18 100%)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#05060c88 0%,#05060c00 30%,#05060c00 55%,#05060c 100%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;width:100%;padding:0 max(5vw,16px) clamp(64px,11vh,120px)}
 .hero h1{max-width:14ch;text-shadow:0 4px 40px #000}
@@ -41,11 +41,11 @@
 .go .cap{flex-direction:column;align-items:start;gap:2px}
 .go .cap b{font-size:22px}
 @media(max-width:760px){.go{grid-template-columns:minmax(0,1fr)}.go .tile{aspect-ratio:16/10}}
-.club{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#1a1430cc,#0f1a33cc)}
+.club{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#1a143099,#0f1a3399);backdrop-filter:blur(6px)}
 .club p{color:#c9cfe6;max-width:34em}
 .club .fact{border-left:2px solid var(--ha);padding-left:16px;color:#dde2f4}
 .club .small{font-size:13px;color:var(--soft);margin-top:14px}
-.dome{width:100%;height:auto;display:block;border-radius:16px;background:radial-gradient(120% 90% at 70% 10%,#26305a,#0b0e18)}
+.obs{margin:0}.obs img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 24px 60px -20px #000}.obs figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 @media(max-width:760px){.club{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -108,19 +108,7 @@
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <div class="club reveal">
-      <svg class="dome" viewBox="0 0 400 300" role="img" aria-label="Illustration einer Sternwarten-Kuppel unter Sternenhimmel">
-        <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6ea"/><stop offset=".55" stop-color="#f4f6fc"/><stop offset="1" stop-color="#8f98b4"/></linearGradient>
-        <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3150"/><stop offset="1" stop-color="#171c30"/></linearGradient></defs>
-        <g fill="#fff"><circle cx="40" cy="40" r="1.4"/><circle cx="110" cy="22" r="1"/><circle cx="330" cy="36" r="1.6"/><circle cx="270" cy="70" r="1"/><circle cx="62" cy="110" r="1"/><circle cx="360" cy="120" r="1.2"/><circle cx="190" cy="30" r="1"/><circle cx="300" cy="14" r="1"/></g>
-        <path d="M0 300V262Q100 246 200 252T400 258V300Z" fill="#070912"/>
-        <rect x="130" y="170" width="140" height="86" fill="url(#wg)"/>
-        <rect x="186" y="210" width="28" height="46" rx="3" fill="#0b0e18"/>
-        <path d="M120 172a80 80 0 0 1 160 0Z" fill="url(#dg)"/>
-        <path d="M193 94h14v78h-14z" fill="#0b0e18"/>
-        <path d="M200 92 262 40" stroke="#9ea6c4" stroke-width="10" stroke-linecap="round"/>
-        <path d="M120 172h160" stroke="#9ea6c4" stroke-width="3"/>
-        <circle cx="300" cy="56" r="3" fill="#f29bb0"/><circle cx="300" cy="56" r="10" fill="#f29bb0" opacity=".2"/>
-      </svg>
+      <figure class="obs"><img src="sternwarte-hofheim.jpg" alt="Luftaufnahme der Sternwarte Hofheim mit geöffnetem Dach und Teleskopen" loading="lazy"><figcaption>Die Sternwarte Hofheim von oben – mit geöffnetem Rolldach</figcaption></figure>
       <div>
         <p class="kick">Mein Verein</p>
         <h2>Sternwarte Hofheim</h2>

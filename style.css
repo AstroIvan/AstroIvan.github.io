@@ -1,10 +1,12 @@
 /* AstroIvan – gemeinsame Gestaltung für alle Seiten
    Nachtblau #0b0e18, Sternweiß #eef1fb, H-Alpha-Rot #e0465e als einziger Akzent; Sora 800/300 */
-:root{color-scheme:dark;--bg:#0b0e18;--panel:#121728;--line:#222943;--ink:#eef1fb;--soft:#9ea6c4;--ha:#e0465e;--pink:#f29bb0}
+:root{color-scheme:dark;--bg:#05060c;--panel:#121728;--line:#222943;--ink:#eef1fb;--soft:#9ea6c4;--ha:#e0465e;--pink:#f29bb0}
 *{box-sizing:border-box;min-width:0}
-html{background:#080a12;scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:radial-gradient(1100px 700px at 85% 20%,#1d1633 0%,#0000 60%),radial-gradient(900px 700px at 0% 70%,#0f1c33 0%,#0000 60%),linear-gradient(180deg,#0b0e18,#080a12);background-attachment:fixed;color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;font-weight:300;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+html{background:#03040a;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;font-weight:300;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60vw 45vw at 90% 5%,#5b1d4a66,#0000 70%),radial-gradient(55vw 45vw at 0% 90%,#0e3b5a66,#0000 70%),radial-gradient(45vw 35vw at 55% 55%,#20225233,#0000 70%),linear-gradient(180deg,#070914,#03040a)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(sterne.png) 0 0/900px 900px;opacity:.45}
 h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
 h1{font-size:clamp(38px,5.6vw,68px)}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:19px;line-height:1.25;font-weight:600}
 a{color:inherit}b{font-weight:600}
@@ -25,7 +27,7 @@ a{color:inherit}b{font-weight:600}
 
 /* Navigation */
 .nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
-.nav.solid{background:#0b0e18e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
+.nav.solid{background:#05060cd9;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
 .nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:14px max(5vw,16px)}
 .logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;gap:10px;align-items:center}
 .logo i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #b9d4ff}
