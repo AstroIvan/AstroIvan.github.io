@@ -9,7 +9,8 @@ window.ASTRO_ITEMS=[
    data:[['Kamera','Sony RX10 IV'],['Nachführung','Sky-Watcher Star Adventurer'],['Belichtung','100 × 15 s (25 min)'],['Filter','keiner'],['Ort','Kroatien'],['Software','PixInsight, Astro Pixel Processor, Photoshop']]},
   {src:'mond.jpg',t:'Der Mond',c:'21.11.2026 · Sternwarte Hofheim',cat:'Mond',
    data:[['Teleskop','Astro-Physics Starfire EDT, 130 mm, 1040 mm, f/8'],['Kamera','ZWO ASI294MM (mono)'],['Belichtung','2000 Frames à 5 ms'],['Zubehör','Zenitspiegel'],['Ort','Sternwarte Hofheim, Langenhain'],['Software','AutoStakkert!, PixInsight, Photoshop']]},
-  {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026',cat:'Milchstraße'},
+  {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026 · nur gestackt, unbearbeitet',cat:'Milchstraße',
+   data:[['Kamera','Sony RX10 IV'],['Nachführung','Sky-Watcher Star Adventurer'],['Belichtung','100 × 15 s (25 min)'],['Filter','keiner'],['Ort','Kroatien'],['Bearbeitung','nur gestackt']]},
   {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video · aus der Mondaufnahme vom 21.11.2026',cat:'Video',
    data:[['Grundlage','eigene Mondaufnahme vom 21.11.2026'],['Teleskop','Astro-Physics Starfire EDT 130'],['Kamera','ZWO ASI294MM (mono)'],['Ort','Sternwarte Hofheim, Langenhain']]},
   {src:'teleskop.jpg',t:'Mein Setup',c:'TS-Optics 8″ Newton auf EQ6-R Pro',cat:'Ausrüstung'}
