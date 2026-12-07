@@ -7,7 +7,8 @@ window.ASTRO_CALM=calm;
 window.ASTRO_ITEMS=[
   {src:'milchstrasse.jpg',t:'Sommermilchstraße',c:'Kroatien, 2026',cat:'Milchstraße',wide:true,
    data:[['Kamera','Sony RX10 IV'],['Nachführung','Sky-Watcher Star Adventurer'],['Belichtung','100 × 15 s (25 min)'],['Filter','keiner'],['Ort','Kroatien'],['Software','PixInsight, Astro Pixel Processor, Photoshop']]},
-  {src:'mond.jpg',t:'Der Mond',c:'21.11.2026',cat:'Mond'},
+  {src:'mond.jpg',t:'Der Mond',c:'21.11.2026 · Sternwarte Hofheim',cat:'Mond',
+   data:[['Teleskop','Astro-Physics Starfire EDT, 130 mm, 1040 mm, f/8'],['Kamera','ZWO ASI294MM (mono)'],['Belichtung','2000 Frames à 5 ms'],['Zubehör','Zenitspiegel'],['Ort','Sternwarte Hofheim, Langenhain'],['Software','AutoStakkert!, PixInsight, Photoshop']]},
   {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026',cat:'Milchstraße'},
   {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'},
   {src:'teleskop.jpg',t:'Mein Setup',c:'TS-Optics 8″ Newton auf EQ6-R Pro',cat:'Ausrüstung'}

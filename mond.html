@@ -23,6 +23,12 @@
 .lens .glass{position:absolute;width:190px;height:190px;border-radius:50%;border:2px solid #ffffffcc;box-shadow:0 20px 50px #000c;background:url(mond.jpg) no-repeat #000;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .25s}
 .lens.on .glass{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .small{font-size:13px;color:var(--soft);margin-top:10px}
+.mdata{margin:28px 0 0;display:grid}
+.mdata div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mdata dt{color:var(--soft);font-size:15px}.mdata dd{margin:0;font-weight:600;font-size:15px}
+.mdata dd small{display:block;font-weight:300;color:var(--soft);font-size:13px}
+.moon .wrap{align-items:start}
+@media(min-width:821px){.moon .wrap>div:last-child{position:sticky;top:100px}}
 @media(max-width:820px){.moon .wrap{grid-template-columns:minmax(0,1fr)}.lens{cursor:auto}}
 .vid{position:relative;margin-top:36px;border-radius:16px;overflow:hidden;background:#000}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
@@ -55,7 +61,17 @@
       <p class="kick">Unser Nachbar im Detail</p>
       <h2>Krater für Krater</h2>
       <p class="lead">Schärfe auf dem Mond entsteht aus vielen Einzelbildern, von denen nur die ruhigsten Momente zusammengesetzt werden. Fahr mit der Maus über das Bild – die Lupe zeigt die Krater dreifach vergrößert.</p>
-      <p class="small">Aufnahme vom 21.11.2026</p>
+      <dl class="mdata">
+        <div><dt>Datum</dt><dd>21.11.2026</dd></div>
+        <div><dt>Ort</dt><dd>Sternwarte Hofheim, Langenhain</dd></div>
+        <div><dt>Teleskop</dt><dd>Astro-Physics Starfire EDT Apochromat<small>130 mm Öffnung · 1040 mm Brennweite · f/8</small></dd></div>
+        <div><dt>Kamera</dt><dd>ZWO ASI294MM (monochrom)<small>First Light dieser Kamera</small></dd></div>
+        <div><dt>Belichtung</dt><dd>2000 Frames à 5 ms</dd></div>
+        <div><dt>Zubehör</dt><dd>Zenitspiegel</dd></div>
+        <div><dt>Bearbeitung</dt><dd>AutoStakkert!<small>Ausrichtung und Stacking</small></dd></div>
+        <div><dt></dt><dd>PixInsight<small>Schärfung mit MultiscaleLinearTransform</small></dd></div>
+        <div><dt></dt><dd>Adobe Photoshop<small>abschließende Bearbeitung</small></dd></div>
+      </dl>
     </div>
     <div class="reveal">
       <div class="lens" id="lens"><img src="mond.jpg" alt="Detailreiche Schwarz-Weiß-Aufnahme des Mondes"><div class="glass" id="glass"></div></div>
