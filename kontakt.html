@@ -28,17 +28,30 @@ textarea{min-height:150px;resize:vertical}
 <body data-page="kontakt">
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="index.html"><i></i>AstroIvan</a>
-    <ul>
-      <li><a href="index.html" data-p="start">Start</a></li>
-      <li><a href="galerie.html" data-p="galerie">Galerie</a></li>
-      <li><a href="mond.html" data-p="mond">Mond</a></li>
-      <li><a href="himmel.html" data-p="himmel">Himmel</a></li>
-      <li><a href="ausruestung.html" data-p="ausruestung">Ausrüstung</a></li>
-      <li><a href="kontakt.html" data-p="kontakt">Kontakt</a></li>
-    </ul>
+    <a class="logo" href="index.html" data-p="start"><i></i>AstroIvan</a>
+    <nav class="links" aria-label="Hauptmenü">
+      <a href="galerie.html" data-p="galerie">Galerie</a>
+      <a href="mond.html" data-p="mond">Mond</a>
+      <a href="ausruestung.html" data-p="ausruestung">Setup</a>
+    </nav>
+    <div class="navr">
+      <a class="skybtn" href="himmel.html" data-p="himmel"><span class="dot" aria-hidden="true"></span>Himmel heute</a>
+      <a class="nbtn" href="kontakt.html" data-p="kontakt">Kontakt</a>
+      <button class="burger" type="button" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menü">
+    <a href="index.html" data-p="start"><img src="milchstrasse.jpg" alt=""><span><b>Start</b><small>Willkommen bei AstroIvan</small></span></a>
+    <a href="galerie.html" data-p="galerie"><img src="mond-sq.jpg" alt=""><span><b>Galerie</b><small>Alle meine Aufnahmen</small></span></a>
+    <a href="himmel.html" data-p="himmel"><img src="sternwarte-hofheim.jpg" alt=""><span><b>Himmel heute</b><small>Was du heute Nacht siehst</small></span></a>
+    <a href="mond.html" data-p="mond"><img src="mondflug-poster.jpg" alt=""><span><b>Mond</b><small>Mondaufgang, Lupe, Video</small></span></a>
+    <a href="ausruestung.html" data-p="ausruestung"><img src="teleskop.jpg" alt=""><span><b>Setup</b><small>Teleskop und Kameras</small></span></a>
+    <a href="kontakt.html" data-p="kontakt"><img src="milchstrasse-roh.jpg" alt=""><span><b>Kontakt</b><small>Prints und Anfragen</small></span></a>
+  </nav>
+  <p class="menufoot"><a href="https://www.instagram.com/astro_ivan18/" rel="noopener">Instagram @astro_ivan18</a></p>
+</div>
 <main>
 <section class="band phead contact">
   <div class="wrap">

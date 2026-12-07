@@ -18,7 +18,12 @@ window.ASTRO_ITEMS=[
 
 /* Navigation */
 const nav=document.querySelector('.nav'),page=document.body.dataset.page;
-nav.querySelectorAll('a[data-p]').forEach(a=>{if(a.dataset.p===page)a.setAttribute('aria-current','page')});
+document.querySelectorAll('[data-p]').forEach(a=>{if(a.dataset.p===page)a.setAttribute('aria-current','page')});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+const setMenu=o=>{menu.hidden=!o;document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(menu.hidden));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setMenu(false)});
 const solid=()=>nav.classList.toggle('solid',scrollY>40||page!=='start');
 addEventListener('scroll',solid,{passive:true});solid();
 
