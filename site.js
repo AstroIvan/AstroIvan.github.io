@@ -50,29 +50,48 @@ document.querySelectorAll('.reveal').forEach(window.astroReveal);
 document.body.insertAdjacentHTML('beforeend',`<dialog id="lb" aria-label="Vollbildansicht"><div class="lbwrap"><div class="stage" id="lbStage"></div>
 <aside class="lbside" id="lbSide" aria-label="Aufnahmedaten"><p class="kick" id="lbK">Aufnahmedaten</p><h2 id="lbT"></h2><p class="lbc" id="lbC"></p><div id="lbG"></div><p class="lbn" id="lbN"></p></aside></div>
 <button class="lbtn" id="lbX" type="button" aria-label="Schließen">×</button><button class="lbtn" id="lbPrev" type="button" aria-label="Vorheriges Bild">←</button><button class="lbtn" id="lbNext" type="button" aria-label="Nächstes Bild">→</button>
-<button class="lbinfo" id="lbInfo" type="button" aria-expanded="true">ⓘ Aufnahmedaten</button></dialog>`);
+<button class="lbinfo" id="lbInfo" type="button" aria-expanded="true">ⓘ Aufnahmedaten</button>
+<div class="lbzoom" id="lbZoom"><button type="button" id="lbZout" aria-label="Herauszoomen">−</button><span id="lbZl">100 %</span><button type="button" id="lbZin" aria-label="Hineinzoomen">+</button><button type="button" id="lbZr" aria-label="Zoom zurücksetzen">⟲</button></div></dialog>`);
 const lb=document.getElementById('lb'),stage=document.getElementById('lbStage'),side=document.getElementById('lbSide'),items=window.ASTRO_ITEMS,$$=id=>document.getElementById(id);let li=0,list=[],sideOpen=innerWidth>900;
 const setSide=o=>{sideOpen=o;lb.classList.toggle('side-open',o);$$('lbInfo').setAttribute('aria-expanded',o);$$('lbInfo').textContent=o?'✕ Daten ausblenden':'ⓘ Aufnahmedaten'};
 function show(){const it=items[list[li]];stage.innerHTML='';
   const m=document.createElement(it.video?'video':'img');
-  if(it.video){m.src=it.video;m.poster=it.src;m.controls=true;m.autoplay=true;m.playsInline=true}else{m.src=it.src;m.alt=it.t}
-  stage.appendChild(m);$$('lbT').textContent=it.t;$$('lbC').textContent=it.c;$$('lbN').textContent=`Bild ${li+1} von ${list.length}`;
+  if(it.video){m.src=it.video;m.poster=it.src;m.controls=true;m.autoplay=true;m.playsInline=true}else{m.src=it.src;m.alt=it.t;m.draggable=false;m.decoding='async'}
+  stage.appendChild(m);zImg=it.video?null:m;zReset();$$('lbZoom').hidden=!!it.video;$$('lbT').textContent=it.t;$$('lbC').textContent=it.c;$$('lbN').textContent=`Bild ${li+1} von ${list.length}`;
   const G=$$('lbG');G.innerHTML='';(it.g||[]).forEach(([h,rows],gi)=>{const sec=document.createElement('section');sec.className='lbsec';sec.style.animationDelay=(gi*.08)+'s';
     const hh=document.createElement('h3');hh.textContent=h;sec.appendChild(hh);
-    rows.forEach(([k,v,sub])=>{const r=document.createElement('div');r.className='lbrow';const kk=document.createElement('span');kk.textContent=k;const vv=document.createElement('b');vv.textContent=v;r.append(kk,vv);
-      if(sub){const ss=document.createElement('small');ss.textContent=sub;r.appendChild(ss)}sec.appendChild(r)});G.appendChild(sec)});
+    rows.forEach(([k,v,sub])=>{const r=document.createElement('div');r.className='lbrow';const kk=document.createElement('span');kk.textContent=k;const vw=document.createElement('div'),vv=document.createElement('b');vv.textContent=v;vw.appendChild(vv);
+      if(sub){const ss=document.createElement('small');ss.textContent=sub;vw.appendChild(ss)}r.append(kk,vw);sec.appendChild(r)});G.appendChild(sec)});
   const has=!!(it.g&&it.g.length);lb.classList.toggle('has-data',has);$$('lbInfo').hidden=!has;setSide(has&&sideOpen);
   const one=list.length<2;$$('lbPrev').hidden=one;$$('lbNext').hidden=one}
 window.openLb=(i,from)=>{list=from||items.map((x,k)=>k);li=Math.max(0,list.indexOf(i));sideOpen=innerWidth>900||sideOpen;show();lb.showModal()};
 const step=d=>{li=(li+d+list.length)%list.length;show()};
 $$('lbInfo').addEventListener('click',()=>setSide(!sideOpen));
+/* Zoom: Mausrad, Doppelklick, Ziehen, zwei Finger */
+let zImg=null,zs=1,zx=0,zy=0,ptr=new Map(),pinch=0,drag=null;
+const zApply=()=>{if(!zImg)return;const r=zImg.getBoundingClientRect(),w=r.width/zs,h=r.height/zs,mx=Math.max(0,(w*zs-w)/2),my=Math.max(0,(h*zs-h)/2);zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));
+  zImg.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`;zImg.style.cursor=zs>1?(drag?'grabbing':'grab'):'zoom-in';lb.classList.toggle('zoomed',zs>1.01);$$('lbZl').textContent=Math.round(zs*100)+' %'};
+function zReset(){zs=1;zx=0;zy=0;if(zImg){zImg.style.transition='';zImg.style.transform=''};lb.classList.remove('zoomed');if($$('lbZl'))$$('lbZl').textContent='100 %'}
+function zAt(f,px,py,smooth){if(!zImg)return;const r=zImg.getBoundingClientRect(),cx=r.left+r.width/2-zx,cy=r.top+r.height/2-zy,ns=Math.min(6,Math.max(1,zs*f)),k=ns/zs;
+  zx=(px-cx)*(1-k)+k*zx;zy=(py-cy)*(1-k)+k*zy;zs=ns;if(zs===1){zx=0;zy=0}zImg.style.transition=smooth?'transform .3s ease':'';zApply()}
+stage.addEventListener('wheel',e=>{if(!zImg)return;e.preventDefault();zAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY,false)},{passive:false});
+stage.addEventListener('dblclick',e=>{if(!zImg)return;zs>1.01?zAt(1/zs,e.clientX,e.clientY,true):zAt(2.5,e.clientX,e.clientY,true)});
+stage.addEventListener('pointerdown',e=>{if(!zImg||e.target!==zImg)return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});zImg.setPointerCapture(e.pointerId);if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}else if(zs>1){drag={x:e.clientX,y:e.clientY};zImg.style.transition=''}});
+stage.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zAt(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2,false);pinch=d}
+  else if(drag){zx+=e.clientX-drag.x;zy+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};zApply()}});
+const zUp=e=>{ptr.delete(e.pointerId);pinch=0;if(!ptr.size){drag=null;zApply()}};
+stage.addEventListener('pointerup',zUp);stage.addEventListener('pointercancel',zUp);
+$$('lbZin').addEventListener('click',()=>{const r=stage.getBoundingClientRect();zAt(1.6,r.left+r.width/2,r.top+r.height/2,true)});
+$$('lbZout').addEventListener('click',()=>{const r=stage.getBoundingClientRect();zAt(1/1.6,r.left+r.width/2,r.top+r.height/2,true)});
+$$('lbZr').addEventListener('click',()=>zAt(1/zs,0,0,true));
 $$('lbPrev').addEventListener('click',()=>step(-1));
 $$('lbNext').addEventListener('click',()=>step(1));
 $$('lbX').addEventListener('click',()=>lb.close());
 lb.addEventListener('close',()=>{stage.innerHTML=''});
-lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
+lb.addEventListener('click',e=>{if((e.target===lb||e.target===stage)&&zs<=1.01)lb.close()});
 addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='i')setSide(!sideOpen)});
-let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)step(e.clientX<sx?1:-1);sx=null});
+let sx=null;stage.addEventListener('pointerdown',e=>{sx=zs>1.01?null:e.clientX});stage.addEventListener('pointerup',e=>{if(sx!==null&&ptr.size===0&&Math.abs(e.clientX-sx)>50)step(e.clientX<sx?1:-1);sx=null});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>window.openLb(+b.dataset.open,b.dataset.only?[+b.dataset.open]:null)));
 
 /* Jahr im Footer */
