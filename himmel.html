@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himmel heute · AstroIvan</title>
+<meta name="claude:search" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Himmel-Seite: Mondphase, Dunkelheit und die besten Fotoziele heute Nacht für den eigenen Standort, dazu ein Himmelskalender mit Meteorströmen, Finsternissen, Planeten und Mondphasen.">
+<meta name="description" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Himmel-Seite: Mondphase, Dunkelheit und die besten Fotoziele heute Nacht für den eigenen Standort, dazu ein Himmelskalender mit Meteorströmen, Finsternissen, Planeten und Mondphasen.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.locbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:#12172880;width:fit-content;max-width:100%}
+.locbar b{font-size:17px}.locbar small{color:var(--soft)}
+.now{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);margin-top:28px}
+.panel{border:1px solid var(--line);border-radius:20px;background:#0f1428b3;backdrop-filter:blur(8px);padding:clamp(18px,3vw,30px)}
+.mooncard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.mooncard svg{width:150px;height:150px}
+.big{font-size:clamp(28px,3.5vw,40px);font-weight:800;line-height:1.05;margin:0}
+.facts{margin:16px 0 0;display:grid;gap:8px}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:600;white-space:nowrap}
+.verd{font-size:18px;color:#dde2f4;margin:0 0 14px}
+.tips{margin:0;padding-left:18px;color:#c9cfe6;display:grid;gap:6px}
+.dark{display:inline-flex;margin-top:16px}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mooncard{grid-template-columns:minmax(0,1fr)}.mooncard svg{width:120px;height:120px}}
+.targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
+.tg{border:1px solid var(--line);border-radius:16px;padding:18px;background:#0f1428b3;display:grid;gap:8px;align-content:start}
+.tg.mine{border-color:#e0465e88}
+.tg h3{margin:0;font-size:18px}.tg .ty{color:var(--soft);font-size:14px;margin:0}
+.bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#9fb6ff,#f29bb0)}
+.tg .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px}.tg .meta span{color:var(--soft)}
+.chipsr{display:flex;flex-wrap:wrap;gap:6px}.chipsr span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0d}
+.chipsr .m{border-color:#e0465e88;background:#e0465e26}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.cal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.calhead b{font-size:20px}
+.calhead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;color:#fff;font-size:18px;cursor:pointer}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.grid7 .wd{font-size:12px;color:var(--soft);text-align:center;padding:4px 0}
+.dayb{all:unset;cursor:pointer;min-height:64px;border-radius:12px;border:1px solid var(--line);background:#ffffff06;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;transition:border-color .2s,background .2s}
+.dayb:hover{border-color:#ffffff40}.dayb:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.dayb.today{border-color:#9fb6ff}.dayb.sel{background:#e0465e22;border-color:var(--ha)}
+.dayb.ev{background:#ffffff0f}
+.dots{display:flex;gap:3px;flex-wrap:wrap;font-size:12px;line-height:1}
+.empty{min-height:64px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:12px}
+.detail h3{margin:0 0 4px;font-size:20px}.detail .dt{color:var(--soft);font-size:14px;margin:0 0 14px}
+.ev{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.ev b{font-size:16px}.ev p{margin:0;color:#c9cfe6;font-size:15px}
+.upnext{margin-top:22px}.upnext h4{margin:0 0 6px;font-size:14px;color:var(--pink)}
+.upnext button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.upnext button span{color:var(--soft)}
+@media(max-width:900px){.cal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.dayb{min-height:48px;padding:4px 5px;font-size:13px}.grid7{gap:4px}.empty{min-height:48px}}
+</style>
+</head>
+<body data-page="himmel">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>AstroIvan</a>
+    <ul>
+      <li><a href="index.html" data-p="start">Start</a></li>
+      <li><a href="galerie.html" data-p="galerie">Galerie</a></li>
+      <li><a href="mond.html" data-p="mond">Mond</a></li>
+      <li><a href="himmel.html" data-p="himmel">Himmel</a></li>
+      <li><a href="ausruestung.html" data-p="ausruestung">Ausrüstung</a></li>
+      <li><a href="kontakt.html" data-p="kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="band phead">
+  <div class="wrap">
+    <p class="kick">Für deinen Ort berechnet</p>
+    <h1>Der Himmel heute Nacht</h1>
+    <p class="lead">Wann es dunkel wird, wie hell der Mond ist und welche Objekte jetzt am besten zu fotografieren sind – live berechnet für deinen Standort.</p>
+    <div class="locbar"><span>📍 <b id="hLoc">–</b></span><small id="hCoord"></small><button type="button" class="locbtn" data-loc>Ort ändern</button></div>
+    <div class="now">
+      <div class="panel mooncard reveal">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Aktuelle Mondphase"><defs><clipPath id="mc2"><circle cx="50" cy="50" r="46"/></clipPath></defs><image href="mond-sq.jpg" x="0" y="0" width="100" height="100" clip-path="url(#mc2)" preserveAspectRatio="xMidYMid slice"/><path id="hShadow" fill="#04050a" opacity=".88"/><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff22"/></svg>
+        <div>
+          <p class="kick" style="margin:0 0 6px">Mond</p>
+          <p class="big" id="hIll">–</p>
+          <dl class="facts">
+            <div><dt>Sonnenuntergang</dt><dd id="hSet">–</dd></div>
+            <div><dt>Richtig dunkel</dt><dd id="hDark">–</dd></div>
+            <div><dt>Sonnenaufgang</dt><dd id="hRise">–</dd></div>
+            <div><dt>Mond jetzt</dt><dd id="hMoonUp">–</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <p class="kick" style="margin:0 0 6px">Einschätzung</p>
+        <p class="verd" id="hVerd"></p>
+        <ul class="tips" id="hTips"></ul>
+        <a class="btn ghost dark" href="https://www.lightpollutionmap.info/" rel="noopener">Dunkle Orte in deiner Nähe finden →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal"><p class="kick">Jetzt fotografieren</p><h2>Die besten Ziele heute Nacht</h2>
+    <p class="lead">Sortiert danach, wie hoch sie in dieser Nacht an deinem Ort steigen. Je höher, desto weniger Dunst und Luftunruhe.</p></div>
+    <div class="targets" id="targets"></div>
+    <p class="note">Ohne Wetter: Schau vor dem Losfahren in die Wolkenvorhersage. Zeiten in deiner lokalen Uhrzeit.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="kalender">
+  <div class="wrap">
+    <div class="reveal"><p class="kick">Himmelskalender</p><h2>Was passiert am Himmel?</h2>
+    <p class="lead">Meteorströme, Finsternisse, Planeten und Mondphasen. Klick auf einen Tag für alle Details.</p></div>
+    <div class="cal">
+      <div class="panel">
+        <div class="calhead"><button type="button" id="cPrev" aria-label="Vorheriger Monat">←</button><b id="cTitle"></b><button type="button" id="cNext" aria-label="Nächster Monat">→</button></div>
+        <div class="grid7" id="cGrid"></div>
+        <div class="legend"><span>☄️ Meteorstrom</span><span>🌑 Neumond</span><span>🌕 Vollmond</span><span>🪐 Planet</span><span>🌘 Finsternis</span></div>
+      </div>
+      <div class="panel detail" id="cDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> AstroIvan Astrophotography · Alle Bilder urheberrechtlich geschützt</span>
+    <nav><a href="https://www.sternwarte-hofheim.de/" rel="noopener">Mitglied der Sternwarte Hofheim</a><a href="kontakt.html">Kontakt</a><a href="https://www.instagram.com/astro_ivan18/" rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="astro.js"></script>
+<script>
+{
+const A=window.Astro,$=id=>document.getElementById(id);
+/* Objekte: RA und Dek in Grad (J2000) */
+const T=[
+ {n:'Andromeda-Galaxie',id:'M31',ra:10.68,de:41.27,ty:'Galaxie',g:'Teleobjektiv oder Teleskop',size:'groß'},
+ {n:'Orionnebel',id:'M42',ra:83.82,de:-5.39,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Plejaden',id:'M45',ra:56.75,de:24.12,ty:'Sternhaufen mit Reflexionsnebel',g:'Teleobjektiv oder Teleskop'},
+ {n:'Nordamerikanebel',id:'NGC 7000',ra:314.75,de:44.33,ty:'Emissionsnebel',g:'Teleobjektiv oder Teleskop',em:1,mine:1},
+ {n:'Herznebel',id:'IC 1805',ra:38.25,de:61.45,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Seelennebel',id:'IC 1848',ra:42.75,de:60.42,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Rosettennebel',id:'NGC 2237',ra:98.0,de:5.05,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Pferdekopfnebel',id:'B 33',ra:85.25,de:-2.46,ty:'Dunkelnebel',g:'Teleskop',em:1},
+ {n:'Kaliforniennebel',id:'NGC 1499',ra:60.75,de:36.42,ty:'Emissionsnebel',g:'Teleobjektiv oder Teleskop',em:1},
+ {n:'Dreiecksgalaxie',id:'M33',ra:23.46,de:30.66,ty:'Galaxie',g:'Teleskop'},
+ {n:'Whirlpool-Galaxie',id:'M51',ra:202.47,de:47.2,ty:'Galaxie',g:'Teleskop'},
+ {n:'Bodes Galaxie',id:'M81',ra:148.89,de:69.07,ty:'Galaxie',g:'Teleskop'},
+ {n:'Herkules-Kugelsternhaufen',id:'M13',ra:250.42,de:36.46,ty:'Kugelsternhaufen',g:'Teleskop'},
+ {n:'Ringnebel',id:'M57',ra:283.4,de:33.03,ty:'Planetarischer Nebel',g:'Teleskop (lange Brennweite)',em:1},
+ {n:'Hantelnebel',id:'M27',ra:299.9,de:22.72,ty:'Planetarischer Nebel',g:'Teleskop',em:1},
+ {n:'Schleiernebel',id:'NGC 6960',ra:312.75,de:30.67,ty:'Supernova-Überrest',g:'Teleobjektiv oder Teleskop',em:1},
+ {n:'Adlernebel',id:'M16',ra:274.7,de:-13.82,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Lagunennebel',id:'M8',ra:270.9,de:-24.38,ty:'Emissionsnebel',g:'Teleskop',em:1},
+ {n:'Zentrum der Milchstraße',id:'Schütze',ra:266.42,de:-29.0,ty:'Milchstraße',g:'Weitwinkel auf Nachführung',mine:0},
+ {n:'Sommermilchstraße im Schwan',id:'Cygnus',ra:305.0,de:40.0,ty:'Milchstraße',g:'Weitwinkel oder Normalobjektiv auf Nachführung',mine:1}
+];
+function analyse(L){const n=A.night(new Date(),L.lat,L.lng);if(!n.from||!n.to)return{n,list:[]};
+  const list=T.map(o=>{let best=-90,bt=null;for(let t=n.from.getTime();t<=n.to.getTime();t+=6e5){const a=A.altitude(new Date(t),o.ra,o.de,L.lat,L.lng);if(a>best){best=a;bt=new Date(t)}}return{...o,alt:best,at:bt}})
+    .filter(o=>o.alt>=25).sort((a,b)=>b.alt-a.alt).slice(0,12);return{n,list}}
+function render(){const L=A.loc,now=new Date(),mi=A.moonIll(now),pct=Math.round(mi.frac*100);
+  $('hLoc').textContent=L.name;$('hCoord').textContent=`${L.lat.toFixed(2)}° N, ${L.lng.toFixed(2)}° O`;
+  $('hShadow').setAttribute('d',A.shadowPath(mi.frac,mi.phase));$('hIll').textContent=`${pct} % · ${A.phaseName(mi.phase)}`;
+  const {n,list}=analyse(L);
+  $('hSet').textContent=A.hm(n.sunset);$('hRise').textContent=A.hm(n.sunrise);
+  $('hDark').textContent=n.astro?`${A.hm(n.dark)} – ${A.hm(n.dawn)}`:'wird heute nicht ganz dunkel';
+  const ma=A.moonAlt(now,L.lat,L.lng);$('hMoonUp').textContent=ma>0?`über dem Horizont (${Math.round(ma)}°)`:'unter dem Horizont';
+  const tips=[];
+  if(!n.astro){$('hVerd').textContent='Heute wird es nicht richtig dunkel – nimm dir Mond, Planeten oder helle Sternhaufen vor.';tips.push('Mond und Planeten brauchen keine dunkle Nacht.','Kurze Belichtungen, viele Einzelbilder.')}
+  else if(pct<30){$('hVerd').textContent='Dunkle Nacht mit wenig Mondlicht – perfekt für Galaxien, Nebel und die Milchstraße. ✦';tips.push('Weg vom Stadtlicht: ein dunkler Ort bringt mehr als jede Ausrüstung.','Galaxien und schwache Nebel haben heute ihre Chance.')}
+  else if(pct>70){$('hVerd').textContent='Helle Mondnacht – ideal für Mondfotos. Für Nebel hilft ein Schmalbandfilter.';tips.push('Der Mond selbst: kurze Belichtung, viele Frames, dann stacken.','Emissionsnebel mit H-Alpha- oder Dual-Band-Filter gehen trotzdem.')}
+  else{$('hVerd').textContent='Halber Mond – plane Deep-Sky für die Zeit, wenn der Mond untergegangen ist.';tips.push('Mit Schmalbandfilter bist du unabhängiger vom Mondlicht.','Der Terminator am Halbmond zeigt die schönsten Krater.')}
+  tips.push(`Richtig dunkel ist es ${n.astro?`von ${A.hm(n.dark)} bis ${A.hm(n.dawn)} Uhr`:'heute nicht'}.`);
+  $('hTips').innerHTML='';tips.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('hTips').appendChild(li)});
+  const tg=$('targets');tg.innerHTML='';
+  if(!list.length){tg.innerHTML='<p class="lead">Heute steigt keins der Objekte hoch genug – oder es wird nicht dunkel. Schau morgen wieder rein!</p>';return}
+  list.forEach(o=>{const el=document.createElement('article');el.className='tg reveal'+(o.mine?' mine':'');
+    const chips=[`<span>${o.g}</span>`];if(o.em&&pct>50)chips.push('<span>auch bei Mond mit Schmalband</span>');if(o.mine)chips.push('<span class="m">von AstroIvan fotografiert</span>');
+    el.innerHTML=`<h3></h3><p class="ty"></p><div class="bar"><i style="width:${Math.min(100,Math.round(o.alt/90*100))}%"></i></div><div class="meta"><span>Max. Höhe</span><b>${Math.round(o.alt)}°</b></div><div class="meta"><span>Am höchsten um</span><b>${A.hm(o.at)} Uhr</b></div><div class="chipsr">${chips.join('')}</div>`;
+    el.querySelector('h3').textContent=o.n;el.querySelector('.ty').textContent=`${o.ty} · ${o.id}`;tg.appendChild(el);window.astroReveal(el)})}
+A.onLoc(render);setInterval(render,5*6e4);
+
+/* Himmelskalender */
+const EV=[
+ {d:'2026-12-13',k:'meteor',t:'Geminiden',x:'Nacht 13./14. Dezember. Der stärkste Meteorstrom des Jahres – bis zu 150 Sternschnuppen pro Stunde unter perfektem Himmel. 2026 stört der Mond kaum.'},
+ {d:'2026-12-21',k:'meteor',t:'Ursiden',x:'Nacht 21./22. Dezember. Schwacher Strom mit bis zu 10 Meteoren pro Stunde, 2026 durch helles Mondlicht gestört.'},
+ {d:'2026-12-24',k:'moon',t:'Supermond an Heiligabend',x:'Der erdnächste Vollmond des Jahres 2026 – ein schönes Motiv über einer Landschaft.'},
+ {d:'2027-01-03',k:'meteor',t:'Quadrantiden',x:'Nacht 3./4. Januar, Maximum am 4. Januar gegen 04:25 Uhr MEZ. Sehr kurzes, kräftiges Maximum – die Mondbedingungen sind ideal.'},
+ {d:'2027-02-11',k:'planet',t:'Jupiter in Opposition',x:'Jupiter steht der Sonne gegenüber: die ganze Nacht sichtbar, so hell und groß wie im ganzen Jahr nicht – beste Zeit für Planetenfotos.'},
+ {d:'2027-02-19',k:'planet',t:'Mars in Opposition',x:'Mars ist die ganze Nacht sichtbar. Diesmal erscheint er im Teleskop allerdings recht klein (etwa 14 Bogensekunden).'},
+ {d:'2027-02-20',k:'eclipse',t:'Halbschatten-Mondfinsternis',x:'Nacht 20./21. Februar, Maximum gegen 00:14 Uhr MEZ. Der Mond wird nur leicht dunkler – mit Kamera besser zu sehen als mit bloßem Auge.'},
+ {d:'2027-04-22',k:'meteor',t:'Lyriden',x:'Nacht 22./23. April, Maximum am 23. April gegen 03:41 Uhr MESZ. Bis zu 18 Meteore pro Stunde, 2027 stört der Mond.'},
+ {d:'2027-05-06',k:'meteor',t:'Eta-Aquariiden',x:'Nacht 6./7. Mai. Der Radiant steht bei uns tief – am besten kurz vor der Morgendämmerung schauen. Kein störender Mond.'},
+ {d:'2027-08-02',k:'eclipse',t:'Partielle Sonnenfinsternis',x:'Am Vormittag; in Frankfurt wird etwa 45 % der Sonne bedeckt, in Spanien und Nordafrika ist sie total. Nur mit zertifiziertem Sonnenfilter beobachten und fotografieren!'},
+ {d:'2027-08-11',k:'meteor',t:'Perseiden',x:'Nacht 11./12. August. Der beliebteste Sommerstrom mit bis zu 100 Meteoren pro Stunde (ZHR) – 2027 gute Bedingungen.'},
+ {d:'2027-10-18',k:'planet',t:'Saturn in Opposition',x:'Saturn ist die ganze Nacht sichtbar – die beste Zeit für Fotos der Ringe.'},
+ {d:'2027-10-21',k:'meteor',t:'Orioniden',x:'Nacht 21./22. Oktober. Bis zu 20 Meteore pro Stunde, Reste des Halleyschen Kometen.'},
+ {d:'2027-11-17',k:'meteor',t:'Leoniden',x:'Nacht 17./18. November. Bis zu 15 Meteore pro Stunde, 2027 stört der Mond.'},
+ {d:'2027-12-14',k:'meteor',t:'Geminiden',x:'Nacht 14./15. Dezember. Eigentlich der stärkste Strom des Jahres – 2027 überstrahlt der Vollmond aber viele Meteore.'},
+ {d:'2027-12-22',k:'meteor',t:'Ursiden',x:'Nacht 22./23. Dezember. Bis zu 10 Meteore pro Stunde, 2027 ohne störenden Mond.'}
+];
+const IC={meteor:'☄️',moon:'🌕',planet:'🪐',eclipse:'🌘',new:'🌑',full:'🌕'};
+const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const today=new Date();let cy=today.getFullYear(),cm=today.getMonth(),sel=key(cy,cm,today.getDate()),moonCache={};
+function moonsOf(y,m){const k=y+'-'+m;return moonCache[k]??=A.moonEvents(y,m)}
+function dayEvents(y,m,d){const k=key(y,m,d),out=EV.filter(e=>e.d===k).map(e=>({...e}));
+  moonsOf(y,m).filter(x=>x.day===d&&!(x.type==='full'&&out.some(e=>e.k==='moon'))).forEach(x=>out.push({k:x.type,t:x.type==='new'?'Neumond':'Vollmond',x:x.type==='new'?'Kein Mondlicht – die dunkelsten Nächte des Monats sind rund um diesen Tag. Ideal für Deep-Sky und Milchstraße.':'Der Mond ist voll beleuchtet und die ganze Nacht am Himmel. Gut für Mondlandschaften, schwierig für Deep-Sky.'}));return out}
+function cal(){$('cTitle').textContent=`${MN[cm]} ${cy}`;const g=$('cGrid');g.innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<div class="wd">${w}</div>`).join('');
+  const first=(new Date(cy,cm,1).getDay()+6)%7,days=new Date(cy,cm+1,0).getDate();
+  for(let i=0;i<first;i++)g.insertAdjacentHTML('beforeend','<div class="empty"></div>');
+  for(let d=1;d<=days;d++){const k=key(cy,cm,d),ev=dayEvents(cy,cm,d),b=document.createElement('button');b.type='button';b.className='dayb'+(ev.length?' ev':'')+(k===key(today.getFullYear(),today.getMonth(),today.getDate())?' today':'')+(k===sel?' sel':'');
+    b.dataset.k=k;b.setAttribute('aria-label',`${d}. ${MN[cm]}${ev.length?': '+ev.map(e=>e.t).join(', '):''}`);b.innerHTML=`<span>${d}</span><span class="dots">${ev.map(e=>IC[e.k]).join('')}</span>`;g.appendChild(b)}
+  detail()}
+function detail(){const [y,m,d]=sel.split('-').map(Number),ev=dayEvents(y,m-1,d),dt=new Date(y,m-1,d,22),mi=A.moonIll(dt);
+  const box=$('cDetail');box.innerHTML='';const h=document.createElement('h3');h.textContent=dt.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const p=document.createElement('p');p.className='dt';p.textContent=`Mond um 22 Uhr: ${Math.round(mi.frac*100)} % beleuchtet · ${A.phaseName(mi.phase)}`;box.append(h,p);
+  if(!ev.length){const e=document.createElement('p');e.style.color='var(--soft)';e.textContent='An diesem Tag ist nichts Besonderes eingetragen.';box.appendChild(e)}
+  ev.forEach(e=>{const d2=document.createElement('div');d2.className='ev';const b=document.createElement('b');b.textContent=`${IC[e.k]} ${e.t}`;const t=document.createElement('p');t.textContent=e.x;d2.append(b,t);box.appendChild(d2)});
+  const up=EV.filter(e=>e.d>=key(today.getFullYear(),today.getMonth(),today.getDate())).slice(0,5);
+  if(up.length){const w=document.createElement('div');w.className='upnext';w.innerHTML='<h4>Die nächsten Highlights</h4>';
+    up.forEach(e=>{const b=document.createElement('button');b.type='button';const [yy,mm,dd]=e.d.split('-').map(Number);b.innerHTML=`<b></b><span>${dd}.${mm}.${yy}</span>`;b.querySelector('b').textContent=`${IC[e.k]} ${e.t}`;
+      b.addEventListener('click',()=>{cy=yy;cm=mm-1;sel=e.d;cal()});w.appendChild(b)});box.appendChild(w)}}
+$('cGrid').addEventListener('click',e=>{const b=e.target.closest('.dayb');if(!b)return;sel=b.dataset.k;cal();if(innerWidth<900)$('cDetail').scrollIntoView({behavior:'smooth',block:'start'})});
+$('cPrev').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}cal()});
+$('cNext').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}cal()});
+cal();
+}
+</script>
+</body>
+</html>

@@ -35,7 +35,7 @@ a{color:inherit}b{font-weight:600}
 .nav ul a{text-decoration:none;padding:10px 0;display:inline-block;color:#c9cfe6}
 .nav ul a:hover,.nav ul a[aria-current]{color:#fff}
 .nav ul a[aria-current]{box-shadow:inset 0 -2px var(--ha)}
-@media(max-width:600px){.nav ul{gap:2px 16px;font-size:15px}}
+@media(max-width:600px){.nav ul{gap:2px 18px;font-size:15px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000)}.nav ul::-webkit-scrollbar{display:none}.nav ul li{flex:none}}
 
 /* Footer */
 footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:14px;color:var(--soft)}
@@ -68,3 +68,20 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .tile .cap{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(#0000,#000c);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end}
 .tile .cap small{color:#c3c9de;font-size:13px}
 .tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;border-radius:50%;background:#ffffffe6;color:#0b0e18;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);padding-left:4px}
+
+/* Standort-Dialog */
+#locDlg{border:1px solid var(--line);border-radius:20px;background:#0f1324;color:var(--ink);padding:0;width:min(460px,94vw)}
+#locDlg::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.locbox{display:grid;gap:12px;padding:22px}
+.lochead{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.locx{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer}
+.locmsg{margin:0;font-size:14px;color:var(--pink);min-height:0}
+.locsearch{display:grid;gap:6px;font-weight:600;font-size:14px}
+.locsearch input{font:16px Sora,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #2a3150;background:#0a0d17;color:var(--ink);min-height:48px}
+.locres{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.locres button,.locpre button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:400 15px Sora,sans-serif;cursor:pointer}
+.locres button:hover,.locpre button:hover{border-color:var(--ha)}
+.locres .none{font-size:14px;color:var(--soft)}
+.locsub{margin:6px 0 0;font-size:13px;color:var(--soft)}
+.locpre{display:flex;flex-wrap:wrap;gap:6px}.locpre button{width:auto;border-radius:999px;font-size:14px;min-height:40px}
+.locbtn{background:none;border:0;color:var(--pink);font:600 13px Sora,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}

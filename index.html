@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AstroIvan Astrophotography</title>
-<meta name="claude:search" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, ausgewählten Arbeiten, Vorher-Nachher-Regler und Wegweisern zu Galerie, Mond und Ausrüstung.">
-<meta name="description" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, ausgewählten Arbeiten, Vorher-Nachher-Regler und Wegweisern zu Galerie, Mond und Ausrüstung.">
+<meta name="claude:search" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, Mondphase für den eigenen Ort, Über mich, Lichtreise, Vorher-Nachher-Regler und Wegweisern.">
+<meta name="description" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, Mondphase für den eigenen Ort, Über mich, Lichtreise, Vorher-Nachher-Regler und Wegweisern.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
 .tn dl{margin:0;display:grid;gap:4px;font-size:13px}
 .tn dl div{display:flex;justify-content:space-between;gap:8px}.tn dt{color:var(--soft)}.tn dd{margin:0;font-weight:600;white-space:nowrap}
 .verdict{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff1a;font-size:13px;color:#dde2f4}
-.hero .tonight p{animation:none;opacity:1;max-width:none;font-size:13px}.hero .tonight .verdict{font-size:14px;line-height:1.5}
+.hero .tonight p{animation:none;opacity:1;max-width:none;font-size:13px}.tfoot{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0}.hero .tonight .verdict{font-size:14px;line-height:1.5}
 @media(max-width:820px){.hero{height:auto;min-height:100vh;max-height:none;padding-top:120px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.tonight{width:100%;max-width:380px}}
 #shoot{position:absolute;top:0;left:0;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#fff0);transform-origin:left center;opacity:0;cursor:pointer;z-index:3;padding:14px 0;background-clip:content-box;border:0}
 #shoot.fly{animation:fly 1.6s ease-in forwards}
@@ -108,6 +108,7 @@
       <li><a href="index.html" data-p="start">Start</a></li>
       <li><a href="galerie.html" data-p="galerie">Galerie</a></li>
       <li><a href="mond.html" data-p="mond">Mond</a></li>
+      <li><a href="himmel.html" data-p="himmel">Himmel</a></li>
       <li><a href="ausruestung.html" data-p="ausruestung">Ausrüstung</a></li>
       <li><a href="kontakt.html" data-p="kontakt">Kontakt</a></li>
     </ul>
@@ -123,8 +124,8 @@
     <p>Astrofotografie von AstroIvan – Milchstraße, Mond und Nebel, eingefangen in langen Nächten unter dunklem Himmel.</p>
     <div class="cta"><a class="btn" href="galerie.html">Zur Galerie</a><a class="btn ghost" href="mond.html#mondflug">▶ Mondflug ansehen</a></div>
     </div>
-    <aside class="tonight" aria-label="Der Himmel heute Nacht über Hofheim">
-      <p class="tt"><b>Heute Nacht über Hofheim</b><span class="live"><i></i>live</span></p>
+    <aside class="tonight" aria-label="Der Himmel heute Nacht">
+      <p class="tt"><b>Heute Nacht · <span id="tLoc">Hofheim</span></b><span class="live"><i></i>live</span></p>
       <div class="tn">
         <svg class="phase" id="phase" viewBox="0 0 100 100" role="img" aria-label="Aktuelle Mondphase"><defs><clipPath id="mc"><circle cx="50" cy="50" r="46"/></clipPath></defs><image href="mond-sq.jpg" x="0" y="0" width="100" height="100" clip-path="url(#mc)" preserveAspectRatio="xMidYMid slice"/><path id="shadow" fill="#04050a" opacity=".88"/><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff22"/></svg>
         <dl>
@@ -135,6 +136,7 @@
         </dl>
       </div>
       <p class="verdict" id="tVerdict"></p>
+      <p class="tfoot"><button type="button" class="locbtn" data-loc>Ort ändern</button><a class="locbtn" href="himmel.html">Was ist heute zu sehen? →</a></p>
     </aside>
   </div>
   <span class="credit">Im Bild: Sommermilchstraße, Kroatien 2026</span>
@@ -246,6 +248,7 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script src="astro.js"></script>
 <script>
 {
 const calm=window.ASTRO_CALM,$=id=>document.getElementById(id);
@@ -257,32 +260,16 @@ if(!calm)(function frame(){f++;cx.clearRect(0,0,W,H);for(const s of pts){cx.glob
 const ba=$('ba'),baR=$('baR'),setX=v=>ba.style.setProperty('--x',v+'%');
 baR.addEventListener('input',()=>setX(baR.value));
 let demo=!calm;const bio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&demo){demo=false;let s=null;const go=ts=>{s??=ts;const p=(ts-s)/1800;if(p>1){setX(50);baR.value=50;return}const v=50+Math.sin(p*Math.PI*2)*28;setX(v);baR.value=v;requestAnimationFrame(go)};requestAnimationFrame(go)}},{threshold:.5});bio.observe(ba);
-/* Himmel heute Nacht – Sonne und Mond für Hofheim (50,08 N / 8,44 O) */
-const R=Math.PI/180,DAY=864e5,J1970=2440588,J2000=2451545,E=R*23.4397,LAT=50.083,LNG=8.444;
-const toD=d=>d/DAY-.5+J1970-J2000,fromJ=j=>new Date((j+.5-J1970)*DAY);
-const dec=(l,b)=>Math.asin(Math.sin(b)*Math.cos(E)+Math.cos(b)*Math.sin(E)*Math.sin(l));
-const ra=(l,b)=>Math.atan2(Math.sin(l)*Math.cos(E)-Math.tan(b)*Math.sin(E),Math.cos(l));
-const sM=d=>R*(357.5291+.98560028*d),eL=M=>M+R*(1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M))+R*102.9372+Math.PI;
-function sunTimes(date,h){const lw=R*-LNG,phi=R*LAT,d=toD(date),n=Math.round(d-.0009-lw/(2*Math.PI)),ds=.0009+lw/(2*Math.PI)+n,M=sM(ds),L=eL(M),de=dec(L,0),Jn=J2000+ds+.0053*Math.sin(M)-.0069*Math.sin(2*L);
-  const c=(Math.sin(h*R)-Math.sin(phi)*Math.sin(de))/(Math.cos(phi)*Math.cos(de));if(c<-1||c>1)return null;
-  const w=Math.acos(c),Js=J2000+.0009+(w+lw)/(2*Math.PI)+n+.0053*Math.sin(M)-.0069*Math.sin(2*L);return{rise:fromJ(Jn-(Js-Jn)),set:fromJ(Js)}}
-function moonIll(date){const d=toD(date),M=sM(d),L=eL(M),s={dec:dec(L,0),ra:ra(L,0)};
-  const Lm=R*(218.316+13.176396*d),Mm=R*(134.963+13.064993*d),F=R*(93.272+13.22935*d),l=Lm+R*6.289*Math.sin(Mm),b=R*5.128*Math.sin(F),dist=385001-20905*Math.cos(Mm),m={dec:dec(l,b),ra:ra(l,b)},SD=149598000;
-  const p=Math.acos(Math.sin(s.dec)*Math.sin(m.dec)+Math.cos(s.dec)*Math.cos(m.dec)*Math.cos(s.ra-m.ra)),inc=Math.atan2(SD*Math.sin(p),dist-SD*Math.cos(p)),
-  ang=Math.atan2(Math.cos(s.dec)*Math.sin(s.ra-m.ra),Math.sin(s.dec)*Math.cos(m.dec)-Math.cos(s.dec)*Math.sin(m.dec)*Math.cos(s.ra-m.ra));
-  return{frac:(1+Math.cos(inc))/2,phase:.5+.5*inc*(ang<0?-1:1)/Math.PI}}
-const hm=d=>d?d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}):'–';
-function tonight(){const now=new Date(),noon=new Date(now);noon.setHours(12,0,0,0);const tom=new Date(noon.getTime()+DAY);
-  const set=sunTimes(noon,-.833),dark=sunTimes(noon,-18),dawn=sunTimes(tom,-18),mi=moonIll(now);
-  $('tSet').textContent=set?hm(set.set):'–';
-  if(dark&&dawn){$('tDark').textContent=hm(dark.set);$('tDawn').textContent=hm(dawn.rise)}else{$('tDark').textContent='keine';$('tDawn').textContent='volle Nacht'}
-  const pct=Math.round(mi.frac*100),wax=mi.phase<.5;
-  const names=mi.phase<.03||mi.phase>.97?'Neumond':Math.abs(mi.phase-.5)<.03?'Vollmond':(wax?'zunehmend':'abnehmend');
-  $('tIll').textContent=`${pct} % · ${names}`;
-  const r=46,k=mi.frac,rx=r*Math.abs(1-2*k),s1=wax?0:1,s2=wax?(k<.5?0:1):(k<.5?1:0);
-  $('shadow').setAttribute('d',k>.995?'':`M50 ${50-r} A${r} ${r} 0 0 ${s1} 50 ${50+r} A${rx} ${r} 0 0 ${s2} 50 ${50-r}Z`);
-  $('tVerdict').textContent=!dark?'Im Sommer wird es hier nachts nicht ganz dunkel – gut für Mond und Planeten.':pct<30?'Wenig Mondlicht – ideal für Milchstraße und Deep-Sky. ✦':pct>70?'Helle Mondnacht – perfekt, um den Mond selbst zu fotografieren.':'Halber Mond – am besten vor Mondaufgang oder nach Monduntergang auf Deep-Sky gehen.'}
-tonight();setInterval(tonight,6e4);
+/* Himmel heute Nacht – für den gewählten Ort */
+const A=window.Astro;
+function tonight(){const L=A.loc,now=new Date(),n=A.night(now,L.lat,L.lng),mi=A.moonIll(now),pct=Math.round(mi.frac*100);
+  $('tLoc').textContent=L.name.split(',')[0];
+  $('tSet').textContent=A.hm(n.sunset);
+  if(n.astro){$('tDark').textContent=A.hm(n.dark);$('tDawn').textContent=A.hm(n.dawn)}else{$('tDark').textContent='keine';$('tDawn').textContent='volle Nacht'}
+  $('tIll').textContent=`${pct} % · ${A.phaseName(mi.phase)}`;
+  $('shadow').setAttribute('d',A.shadowPath(mi.frac,mi.phase));
+  $('tVerdict').textContent=!n.astro?'Es wird nachts nicht ganz dunkel – gut für Mond und Planeten.':pct<30?'Wenig Mondlicht – ideal für Milchstraße und Deep-Sky. ✦':pct>70?'Helle Mondnacht – perfekt, um den Mond selbst zu fotografieren.':'Halber Mond – Deep-Sky am besten, wenn der Mond untergegangen ist.'}
+A.onLoc(tonight);setInterval(tonight,6e4);
 window.astroReveal($('journey'));
 
 /* Sternschnuppe zum Fangen */
