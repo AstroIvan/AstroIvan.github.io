@@ -56,6 +56,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
       <li><a href="#arbeiten" data-v="home">Arbeiten</a></li>
       <li><a href="#galerie" data-v="galerie">Galerie</a></li>
       <li><a href="#mondflug" data-v="home">Video</a></li>
+      <li><a href="#ausruestung" data-v="home">Ausrüstung</a></li>
       <li><a href="#kontakt" data-v="home">Kontakt</a></li>
     </ul>
   </div>
@@ -198,6 +199,47 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 </section>
 
 <style>
+.gear .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:start}
+.gphoto{all:unset;cursor:zoom-in;display:block;border-radius:16px;overflow:hidden;background:#000;position:sticky;top:96px}
+.gphoto img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.gphoto:hover img{transform:scale(1.03)}
+.gphoto:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.glist{display:grid;gap:28px;margin-top:32px}
+.ggroup h3{font-size:14px;color:var(--pink);font-weight:600;margin:0 0 6px}
+.ggroup dl{margin:0;display:grid;gap:0}
+.ggroup div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ggroup dt{color:var(--soft)}.ggroup dd{margin:0;font-weight:600}
+.ggroup dd small{display:block;font-weight:300;color:var(--soft);font-size:14px}
+@media(max-width:820px){.gear .wrap{grid-template-columns:minmax(0,1fr)}.gphoto{position:static;max-width:420px}}
+@media(max-width:480px){.ggroup div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band gear" id="ausruestung" style="padding-top:0">
+  <div class="wrap">
+    <button class="gphoto reveal" type="button" data-open="4"><img src="teleskop.jpg" alt="TS-Optics 8-Zoll-Newton-Teleskop auf einer Sky-Watcher EQ6-R Pro Montierung" loading="lazy"></button>
+    <div class="reveal">
+      <p class="kick">Ausrüstung</p>
+      <h2>Womit meine Bilder entstehen</h2>
+      <p class="lead">Ein lichtstarker Newton auf einer stabilen Montierung, eine gekühlte Farbkamera und präzises Guiding – gesteuert über den ASIAIR.</p>
+      <div class="glist">
+        <div class="ggroup"><h3>Optik</h3><dl>
+          <div><dt>Teleskop</dt><dd>TS-Optics Newton 8″<small>200 mm Öffnung · 800 mm Brennweite · f/4</small></dd></div>
+          <div><dt>Komakorrektor</dt><dd>Lacerta</dd></div>
+        </dl></div>
+        <div class="ggroup"><h3>Montierung & Steuerung</h3><dl>
+          <div><dt>Montierung</dt><dd>Sky-Watcher EQ6-R Pro</dd></div>
+          <div><dt>Steuerung</dt><dd>ZWO ASIAIR Plus</dd></div>
+        </dl></div>
+        <div class="ggroup"><h3>Kameras & Guiding</h3><dl>
+          <div><dt>Hauptkamera</dt><dd>ZWO ASI2600MC Pro<small>gekühlte Farbkamera</small></dd></div>
+          <div><dt>Guiding-Kamera</dt><dd>ZWO ASI120 Mini</dd></div>
+          <div><dt>Guiding</dt><dd>Off-Axis-Guider</dd></div>
+        </dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
 .contact p{color:var(--soft)}
 form{display:grid;gap:14px;background:#121728cc;border:1px solid var(--line);padding:clamp(18px,3vw,32px);border-radius:18px;backdrop-filter:blur(8px)}
@@ -305,7 +347,8 @@ const items=[
   {src:'milchstrasse.jpg',t:'Sommermilchstraße',c:'Kroatien, 2026',cat:'Milchstraße',wide:true},
   {src:'mond.jpg',t:'Der Mond',c:'21.11.2026',cat:'Mond'},
   {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026',cat:'Milchstraße'},
-  {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'}
+  {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'},
+  {src:'teleskop.jpg',t:'Mein Setup',c:'TS-Optics 8″ Newton auf EQ6-R Pro',cat:'Ausrüstung'}
 ];
 
 
