@@ -58,7 +58,7 @@ const items=window.ASTRO_ITEMS,$=id=>document.getElementById(id);
 const cats=['Alle',...new Set(items.map(i=>i.cat))];let cur='Alle',shown=[];
 function chips(){$('chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')}
 function grid(){shown=items.map((x,i)=>i).filter(i=>cur==='Alle'||items[i].cat===cur);
-  $('grid').innerHTML=shown.map((i,n)=>{const it=items[i];return `<button class="tile reveal${it.wide&&cur==='Alle'?' wide':''}" type="button" data-i="${i}" style="transition-delay:${n*.08}s"><img src="${it.src}" alt="${it.t}" loading="lazy">${it.video?'<span class="play" aria-hidden="true">▶</span>':''}<span class="cap"><b>${it.t}</b><small>${it.c}</small></span></button>`}).join('');
+  $('grid').innerHTML=shown.map((i,n)=>{const it=items[i];return `<button class="tile reveal${it.wide&&cur==='Alle'?' wide':''}" type="button" data-i="${i}" style="transition-delay:${n*.08}s"><img src="${it.src}" alt="${it.t}" loading="lazy">${it.video?'<span class="play" aria-hidden="true">▶</span>':''}<span class="cap"><span><b>${it.t}</b>${it.data?`<span class="tdata">${it.data.filter(d=>['Kamera','Belichtung'].includes(d[0])).map(d=>d[1]).join(' · ')}</span>`:''}</span><small>${it.c}</small></span></button>`}).join('');
   $('grid').querySelectorAll('.reveal').forEach(window.astroReveal);
   $('count').textContent=shown.length+(shown.length===1?' Aufnahme':' Aufnahmen')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;chips();grid()});

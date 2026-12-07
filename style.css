@@ -53,7 +53,12 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 #lbPrev{left:14px;top:50%;transform:translateY(-50%)}#lbNext{right:14px;top:50%;transform:translateY(-50%)}#lbX{right:14px;top:14px}
 #lb .info{position:absolute;left:0;right:0;bottom:22px;text-align:center;padding:0 16px}
 #lb .info small{color:var(--soft)}
-@media(max-width:600px){#lb .stage{inset:64px 10px 150px}#lb img,#lb video{max-height:calc(100vh - 214px)}#lbPrev,#lbNext{top:auto;bottom:16px;transform:none}#lb .info{bottom:84px}}
+#lb .dchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;max-width:900px;margin-inline:auto}
+#lb .dchips span{font-size:13px;padding:5px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff22;color:#dde2f4}
+#lb .dchips b{color:var(--soft);font-weight:400}
+#lb.has-data .stage{bottom:175px}#lb.has-data img,#lb.has-data video{max-height:calc(100vh - 239px)}
+.tdata{display:block;font-size:12px;color:#c3c9de;margin-top:2px}
+@media(max-width:600px){#lb.has-data .stage{bottom:260px}#lb.has-data img{max-height:calc(100vh - 324px)}#lb .dchips span{font-size:12px;padding:4px 10px}#lb .stage{inset:64px 10px 150px}#lb img,#lb video{max-height:calc(100vh - 214px)}#lbPrev,#lbNext{top:auto;bottom:16px;transform:none}#lb .info{bottom:84px}}
 
 /* Bild-Kachel */
 .tile{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;text-decoration:none}

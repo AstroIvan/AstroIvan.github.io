@@ -5,7 +5,8 @@ window.ASTRO_CALM=calm;
 
 /* Alle Aufnahmen – hier neue Bilder ergänzen */
 window.ASTRO_ITEMS=[
-  {src:'milchstrasse.jpg',t:'Sommermilchstraße',c:'Kroatien, 2026',cat:'Milchstraße',wide:true},
+  {src:'milchstrasse.jpg',t:'Sommermilchstraße',c:'Kroatien, 2026',cat:'Milchstraße',wide:true,
+   data:[['Kamera','Sony RX10 IV'],['Nachführung','Sky-Watcher Star Adventurer'],['Belichtung','100 × 15 s (25 min)'],['Filter','keiner'],['Ort','Kroatien'],['Software','PixInsight, Astro Pixel Processor, Photoshop']]},
   {src:'mond.jpg',t:'Der Mond',c:'21.11.2026',cat:'Mond'},
   {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026',cat:'Milchstraße'},
   {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'},
@@ -24,12 +25,14 @@ window.astroReveal=el=>calm?el.classList.add('in'):io.observe(el);
 document.querySelectorAll('.reveal').forEach(window.astroReveal);
 
 /* Vollbildansicht */
-document.body.insertAdjacentHTML('beforeend',`<dialog id="lb" aria-label="Vollbildansicht"><div class="stage" id="lbStage"></div><button class="lbtn" id="lbX" type="button" aria-label="Schließen">×</button><button class="lbtn" id="lbPrev" type="button" aria-label="Vorheriges Bild">←</button><button class="lbtn" id="lbNext" type="button" aria-label="Nächstes Bild">→</button><div class="info"><b id="lbT"></b><br><small id="lbC"></small></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="lb" aria-label="Vollbildansicht"><div class="stage" id="lbStage"></div><button class="lbtn" id="lbX" type="button" aria-label="Schließen">×</button><button class="lbtn" id="lbPrev" type="button" aria-label="Vorheriges Bild">←</button><button class="lbtn" id="lbNext" type="button" aria-label="Nächstes Bild">→</button><div class="info"><b id="lbT"></b><br><small id="lbC"></small><div class="dchips" id="lbD"></div></div></dialog>`);
 const lb=document.getElementById('lb'),stage=document.getElementById('lbStage'),items=window.ASTRO_ITEMS;let li=0,list=[];
 function show(){const it=items[list[li]];stage.innerHTML='';
   const m=document.createElement(it.video?'video':'img');
   if(it.video){m.src=it.video;m.poster=it.src;m.controls=true;m.autoplay=true;m.playsInline=true}else{m.src=it.src;m.alt=it.t}
   stage.appendChild(m);document.getElementById('lbT').textContent=it.t;document.getElementById('lbC').textContent=`${it.c} · ${li+1} / ${list.length}`;
+  const dd=document.getElementById('lbD');dd.innerHTML='';(it.data||[]).forEach(([k,v])=>{const s=document.createElement('span');const b=document.createElement('b');b.textContent=k+' ';s.append(b,v);dd.appendChild(s)});
+  lb.classList.toggle('has-data',!!it.data);
   const one=list.length<2;document.getElementById('lbPrev').hidden=one;document.getElementById('lbNext').hidden=one}
 window.openLb=(i,from)=>{list=from||items.map((x,k)=>k);li=Math.max(0,list.indexOf(i));show();lb.showModal()};
 const step=d=>{li=(li+d+list.length)%list.length;show()};
