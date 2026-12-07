@@ -36,17 +36,9 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 </head>
 <body>
 
-<style>
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity 1s ease,visibility 1s}
-#intro.done{opacity:0;visibility:hidden}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro p{position:relative;font-weight:800;font-size:clamp(28px,5vw,52px);margin:0;opacity:0;animation:up 1s .5s forwards}
-#intro button{position:absolute;bottom:24px;right:24px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:400 14px Sora,sans-serif;cursor:pointer}
-@keyframes up{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-</style>
-<div id="intro" aria-hidden="true"><canvas id="warp"></canvas><p>AstroIvan</p><button type="button" id="skip" tabindex="-1">Überspringen</button></div>
 
 <style>
+@keyframes up{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 .nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
 .nav.solid{background:#0b0e18e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
 .nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:14px max(5vw,16px)}
@@ -316,18 +308,6 @@ const items=[
   {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'}
 ];
 
-/* Intro */
-const intro=$('intro');let seen=false;
-try{seen=sessionStorage.getItem('astroIntro')==='1';sessionStorage.setItem('astroIntro','1')}catch(e){}
-const endIntro=()=>intro.classList.add('done');
-$('skip').addEventListener('click',endIntro);
-if(calm||seen||location.hash==='#galerie')endIntro();else{
-  const w=$('warp'),wx=w.getContext('2d'),r=devicePixelRatio||1,IW=innerWidth,IH=innerHeight;w.width=IW*r;w.height=IH*r;wx.scale(r,r);
-  const ws=Array.from({length:450},()=>({x:(Math.random()-.5)*IW,y:(Math.random()-.5)*IH,z:Math.random()*IW}));
-  let st=null;const warp=ts=>{st??=ts;const p=(ts-st)/2000,sp=4+p*p*80;wx.fillStyle='rgba(0,0,0,.35)';wx.fillRect(0,0,IW,IH);
-    for(const s of ws){const pz=s.z;s.z-=sp;if(s.z<1){s.z=IW;s.x=(Math.random()-.5)*IW;s.y=(Math.random()-.5)*IH;continue}
-      const k=128/s.z,k0=128/pz;wx.strokeStyle=`rgba(225,232,255,${Math.min(1,p+.3)})`;wx.lineWidth=Math.min(2.5,k*1.4);wx.beginPath();wx.moveTo(IW/2+s.x*k0,IH/2+s.y*k0);wx.lineTo(IW/2+s.x*k,IH/2+s.y*k);wx.stroke()}
-    if(p<1)requestAnimationFrame(warp);else endIntro()};requestAnimationFrame(warp)}
 
 /* Titel */
 const t=$('title');t.innerHTML=t.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.15+i*.1}s">${w}</span>`).join(' ');
