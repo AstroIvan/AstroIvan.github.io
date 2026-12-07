@@ -55,10 +55,10 @@ textarea{min-height:150px;resize:vertical}
       <input type="hidden" name="subject" value="Neue Anfrage über die AstroIvan-Website">
       <input type="hidden" name="from_name" value="AstroIvan Website">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <label>Name<input id="f-name" name="name" autocomplete="name"></label>
+      <label>Name<input id="f-name" name="Name" autocomplete="name"></label>
       <label>E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      <label>Anliegen<select id="f-topic" name="anliegen"><option>Print kaufen</option><option>Bildlizenz</option><option>Etwas anderes</option></select></label>
-      <label>Nachricht<textarea id="f-msg" name="message"></textarea></label>
+      <label>Anliegen<select id="f-topic" name="Anliegen"><option>Print kaufen</option><option>Bildlizenz</option><option>Etwas anderes</option></select></label>
+      <label>Nachricht<textarea id="f-msg" name="Nachricht"></textarea></label>
       <button class="btn" type="submit">Nachricht senden</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
@@ -77,6 +77,7 @@ textarea{min-height:150px;resize:vertical}
 const $=id=>document.getElementById(id),form=$('form'),ok=$('ok');
 form.addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-mail').value.trim(),msg=$('f-msg').value.trim();ok.classList.add('show');
   if(!n||!/^\S+@\S+\.\S+$/.test(m)||!msg){ok.textContent='Bitte Name, eine gültige E-Mail und eine Nachricht ausfüllen.';return}
+  form.querySelector('[name=subject]').value=`Neue Anfrage (${$('f-topic').value}) von ${n}`;
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Wird gesendet …';ok.textContent='';
   fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
     .then(r=>r.json()).then(d=>{if(!d.success)throw new Error(d.message||'Fehler');ok.textContent='Danke, '+n+'! Deine Nachricht ist angekommen – ich melde mich bald.';form.reset()})
