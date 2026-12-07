@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt · AstroIvan</title>
+<meta name="claude:search" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Kontaktseite mit E-Mail, Instagram und Kontaktformular für Prints und Lizenzen.">
+<meta name="description" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Kontaktseite mit E-Mail, Instagram und Kontaktformular für Prints und Lizenzen.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.contact p{color:var(--soft)}
+.ways{display:grid;gap:12px;margin-top:28px}
+.ways a{display:flex;flex-direction:column;padding:16px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:#12172866;transition:border-color .3s}
+.ways a:hover{border-color:var(--ha)}
+.ways small{color:var(--soft);font-size:13px}.ways b{overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:#121728cc;border:1px solid var(--line);padding:clamp(18px,3vw,32px);border-radius:18px;backdrop-filter:blur(8px)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px Sora,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #2a3150;background:#0a0d17;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.ok{display:none;padding:14px;border-radius:10px;background:#2a1220;color:#ffd6e0}.ok.show{display:block}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="kontakt">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>AstroIvan</a>
+    <ul>
+      <li><a href="index.html" data-p="start">Start</a></li>
+      <li><a href="galerie.html" data-p="galerie">Galerie</a></li>
+      <li><a href="mond.html" data-p="mond">Mond</a></li>
+      <li><a href="ausruestung.html" data-p="ausruestung">Ausrüstung</a></li>
+      <li><a href="kontakt.html" data-p="kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="band phead contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kick">Kontakt</p>
+      <h1>Prints, Lizenzen & Anfragen</h1>
+      <p>Du möchtest eines meiner Bilder als Print, für eine Veröffentlichung nutzen oder einfach über Astrofotografie fachsimpeln? Schreib mir.</p>
+      <div class="ways">
+        <a href="mailto:ivanluka0112207@gmail.com"><small>E-Mail</small><b>ivanluka0112207@gmail.com</b></a>
+        <a href="https://www.instagram.com/astro_ivan18/" rel="noopener"><small>Instagram</small><b>@astro_ivan18</b></a>
+      </div>
+    </div>
+    <form id="form" class="reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="c3f9bc18-1ff1-47d9-8429-4a1736e4dda2">
+      <input type="hidden" name="subject" value="Neue Anfrage über die AstroIvan-Website">
+      <input type="hidden" name="from_name" value="AstroIvan Website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Name<input id="f-name" name="name" autocomplete="name"></label>
+      <label>E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
+      <label>Anliegen<select id="f-topic" name="anliegen"><option>Print kaufen</option><option>Bildlizenz</option><option>Etwas anderes</option></select></label>
+      <label>Nachricht<textarea id="f-msg" name="message"></textarea></label>
+      <button class="btn" type="submit">Nachricht senden</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> AstroIvan Astrophotography · Alle Bilder urheberrechtlich geschützt</span>
+    <nav><a href="kontakt.html">Kontakt</a><a href="https://www.instagram.com/astro_ivan18/" rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),form=$('form'),ok=$('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-mail').value.trim(),msg=$('f-msg').value.trim();ok.classList.add('show');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!msg){ok.textContent='Bitte Name, eine gültige E-Mail und eine Nachricht ausfüllen.';return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Wird gesendet …';ok.textContent='';
+  fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+    .then(r=>r.json()).then(d=>{if(!d.success)throw new Error(d.message||'Fehler');ok.textContent='Danke, '+n+'! Deine Nachricht ist angekommen – ich melde mich bald.';form.reset()})
+    .catch(()=>{if(/^https?:$/.test(location.protocol)){let rd=form.querySelector('[name=redirect]');if(!rd){rd=document.createElement('input');rd.type='hidden';rd.name='redirect';form.appendChild(rd)}rd.value=location.href.split('#')[0];ok.textContent='Wird gesendet …';try{form.submit();return}catch(err){}}
+      ok.textContent='Die Nachricht konnte gerade nicht gesendet werden. Bitte schreib mir direkt an ivanluka0112207@gmail.com oder auf Instagram: @astro_ivan18'})
+    .finally(()=>{btn.disabled=false;btn.textContent='Nachricht senden'})});
+}
+</script>
+</body>
+</html>

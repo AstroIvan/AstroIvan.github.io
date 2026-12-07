@@ -4,66 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AstroIvan Astrophotography</title>
-<meta name="claude:search" content="Portfolio-Website eines Astrofotografen mit eigenen Aufnahmen der Milchstraße und des Mondes. Startseite mit bildschirmfüllender Milchstraße, ausgewählten Arbeiten, Vorher-Nachher-Regler, Mondaufgang beim Scrollen, Mond-Lupe, Mondflug-Video und Kontaktformular, dazu eine eigene Galerie-Seite mit Filtern und Vollbildansicht zum Durchblättern. Ruhiges, dunkles Nachtdesign.">
+<meta name="claude:search" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, ausgewählten Arbeiten, Vorher-Nachher-Regler und Wegweisern zu Galerie, Mond und Ausrüstung.">
+<meta name="description" content="Portfolio-Website von AstroIvan, einem Astrofotografen. Eigene Aufnahmen der Milchstraße und des Mondes, dunkles ruhiges Nachtdesign. Startseite mit bildschirmfüllender Milchstraße, ausgewählten Arbeiten, Vorher-Nachher-Regler und Wegweisern zu Galerie, Mond und Ausrüstung.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: ruhig, hochwertig, wie ein Fotobuch – die Bilder sprechen, die Seite tritt zurück
-   IDEA: eine Ausstellung bei Nacht – große Bilder, viel Raum, kurze Beschriftungen
-   PICTURE: Ivans Milchstraße bildschirmfüllend, danach seine Arbeiten groß und randnah
-   COLOUR and TYPE: Nachtblau #0b0e18, Sternweiß #eef1fb, H-Alpha-Rot #e0465e als einziger Akzent; Sora 800/300
-   LAYOUT: Startseite als Ausstellungsrundgang, Galerie als eigene Seite (#galerie) */
-:root{color-scheme:dark;--bg:#0b0e18;--panel:#121728;--line:#222943;--ink:#eef1fb;--soft:#9ea6c4;--ha:#e0465e;--pink:#f29bb0}
-*{box-sizing:border-box;min-width:0}
-html{background:#080a12}
-body{margin:0;background:radial-gradient(1100px 700px at 85% 20%,#1d1633 0%,#0000 60%),radial-gradient(900px 700px at 0% 70%,#0f1c33 0%,#0000 60%),linear-gradient(180deg,#0b0e18,#080a12);background-attachment:fixed;color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;font-weight:300;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:19px;line-height:1.25;font-weight:600}
-a{color:inherit}b{font-weight:600}
-.band{padding:clamp(64px,9vw,130px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.kick{color:var(--pink);font-weight:600;font-size:14px;margin:0 0 12px}
-.lead{font-size:18px;color:var(--soft);max-width:36em;margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ha);color:#fff;font:600 16px Sora,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .3s}
-.btn:hover{background:#c93a51}.btn.ghost{background:#ffffff10;border:1px solid #ffffff3a;backdrop-filter:blur(6px)}.btn.ghost:hover{background:#ffffff22}
-.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:10px 0;border-bottom:1px solid #ffffff40}.more:hover{border-color:var(--ha)}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-
-
-<style>
-@keyframes up{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
-.nav.solid{background:#0b0e18e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
-.nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:14px max(5vw,16px)}
-.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;gap:10px;align-items:center}
-.logo i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #b9d4ff}
-.nav ul{display:flex;flex-wrap:wrap;gap:2px 24px;list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;padding:10px 0;display:inline-block;color:#c9cfe6}
-.nav ul a:hover,.nav ul a[aria-current]{color:#fff}
-.nav ul a[aria-current]{box-shadow:inset 0 -2px var(--ha)}
-</style>
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#start"><i></i>AstroIvan</a>
-    <ul>
-      <li><a href="#arbeiten" data-v="home">Arbeiten</a></li>
-      <li><a href="#galerie" data-v="galerie">Galerie</a></li>
-      <li><a href="#mondflug" data-v="home">Video</a></li>
-      <li><a href="#ausruestung" data-v="home">Ausrüstung</a></li>
-      <li><a href="#kontakt" data-v="home">Kontakt</a></li>
-    </ul>
-  </div>
-</header>
-
-<main id="home">
-
+<link rel="stylesheet" href="style.css">
 <style>
 .hero{position:relative;height:100vh;min-height:560px;max-height:1100px;overflow:hidden;display:grid;align-items:end}
 .hero .bg{position:absolute;inset:-4%;background:url(milchstrasse.jpg) center/cover;animation:kb 45s ease-in-out infinite alternate}
@@ -71,56 +17,17 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1888 0%,#0b0e1800 30%,#0b0e1800 50%,#0b0e18 100%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;width:100%;padding:0 max(5vw,16px) clamp(64px,11vh,120px)}
-.hero h1{font-size:clamp(38px,5.6vw,68px);max-width:14ch;text-shadow:0 4px 40px #000}
+.hero h1{max-width:14ch;text-shadow:0 4px 40px #000}
 .hero h1 span{display:inline-block;opacity:0;animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
 .hero p{font-size:clamp(17px,1.8vw,19px);color:#dde2f4;max-width:30em;opacity:0;animation:up 1.1s .9s forwards}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;animation:up 1.1s 1.15s forwards}
 .credit{position:absolute;right:max(5vw,16px);bottom:24px;font-size:13px;color:#c9cfe6aa}
 @media(max-width:600px){.credit{display:none}}
-</style>
-<section class="hero" id="start">
-  <div class="bg"></div><div class="shade"></div>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h1 id="title">Licht, das Jahrtausende unterwegs war</h1>
-    <p>Astrofotografie von AstroIvan – Milchstraße, Mond und Nebel, eingefangen in langen Nächten unter dunklem Himmel.</p>
-    <div class="cta"><a class="btn" href="#galerie">Zur Galerie</a><a class="btn ghost" href="#mondflug">▶ Mondflug ansehen</a></div>
-  </div>
-  <span class="credit">Im Bild: Sommermilchstraße, Kroatien 2026</span>
-</section>
-
-<style>
-.feat{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px);margin-top:40px}
-.work{all:unset;cursor:zoom-in;display:block}
-.work .img{overflow:hidden;border-radius:14px;background:#000}
-.work img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.work:hover img{transform:scale(1.04)}
-.work:focus-visible .img{outline:3px solid var(--pink);outline-offset:3px}
-.work .a{aspect-ratio:4/3}.work .b{aspect-ratio:4/3}
-.work p{margin:14px 0 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.work p span{color:var(--soft);font-size:14px}
-.side{display:grid;gap:clamp(18px,2.5vw,32px);align-content:start}
-.quote{border-left:2px solid var(--ha);padding:4px 0 4px 20px;color:#dde2f4;font-size:18px;margin:0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.feat{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px);margin-top:40px;align-items:start}
+.side{display:grid;gap:clamp(18px,2.5vw,32px)}
+.quote{border-left:2px solid var(--ha);padding:4px 0 4px 20px;color:#dde2f4;font-size:18px;margin:0}
 @media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="arbeiten">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><p class="kick">Ausgewählte Arbeiten</p><h2>Zwei Nächte, zwei Welten</h2></div>
-      <a class="more" href="#galerie">Alle Bilder in der Galerie →</a>
-    </div>
-    <div class="feat">
-      <button class="work reveal" type="button" data-open="0"><div class="img a"><img src="milchstrasse.jpg" alt="Sommermilchstraße mit roten Nebeln und dunklen Staubbändern"></div><p><b>Sommermilchstraße</b><span>Kroatien, 2026</span></p></button>
-      <div class="side">
-        <button class="work reveal" type="button" data-open="2"><div class="img b"><img src="mond.jpg" alt="Zunehmender Mond in Schwarz-Weiß mit vielen Kratern"></div><p><b>Der Mond</b><span>21.11.2026</span></p></button>
-        <p class="quote reveal">Ein Bild vom Nachthimmel ist nie ein Schnappschuss. Es ist die Summe vieler Belichtungen, Geduld und einer klaren Nacht.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
 .ba{position:relative;margin-top:36px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-height:80vh;width:100%;user-select:none;touch-action:pan-y;cursor:ew-resize}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba .top{clip-path:inset(0 0 0 var(--x,50%))}
@@ -129,8 +36,55 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;background:#0b0e18b3;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
 .ba input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:4px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:36px}
+.go .tile{cursor:pointer;aspect-ratio:3/4}
+.go .cap{flex-direction:column;align-items:start;gap:2px}
+.go .cap b{font-size:22px}
+@media(max-width:760px){.go{grid-template-columns:minmax(0,1fr)}.go .tile{aspect-ratio:16/10}}
 </style>
-<section class="band" id="prozess" style="padding-top:0">
+</head>
+<body data-page="start">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>AstroIvan</a>
+    <ul>
+      <li><a href="index.html" data-p="start">Start</a></li>
+      <li><a href="galerie.html" data-p="galerie">Galerie</a></li>
+      <li><a href="mond.html" data-p="mond">Mond</a></li>
+      <li><a href="ausruestung.html" data-p="ausruestung">Ausrüstung</a></li>
+      <li><a href="kontakt.html" data-p="kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="bg"></div><div class="shade"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 id="title">Licht, das Jahrtausende unterwegs war</h1>
+    <p>Astrofotografie von AstroIvan – Milchstraße, Mond und Nebel, eingefangen in langen Nächten unter dunklem Himmel.</p>
+    <div class="cta"><a class="btn" href="galerie.html">Zur Galerie</a><a class="btn ghost" href="mond.html#mondflug">▶ Mondflug ansehen</a></div>
+  </div>
+  <span class="credit">Im Bild: Sommermilchstraße, Kroatien 2026</span>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kick">Ausgewählte Arbeiten</p><h2>Zwei Nächte, zwei Welten</h2></div>
+      <a class="more" href="galerie.html">Alle Bilder in der Galerie →</a>
+    </div>
+    <div class="feat">
+      <button class="tile reveal" type="button" data-open="0"><img src="milchstrasse.jpg" alt="Sommermilchstraße mit roten Nebeln"><span class="cap"><b>Sommermilchstraße</b><small>Kroatien, 2026</small></span></button>
+      <div class="side">
+        <button class="tile reveal" type="button" data-open="1"><img src="mond.jpg" alt="Der Mond in Schwarz-Weiß"><span class="cap"><b>Der Mond</b><small>21.11.2026</small></span></button>
+        <p class="quote reveal">Ein Bild vom Nachthimmel ist nie ein Schnappschuss. Es ist die Summe vieler Belichtungen, Geduld und einer klaren Nacht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
   <div class="wrap reveal">
     <p class="kick">Vom Rohbild zum fertigen Foto</p>
     <h2>Was in der Bearbeitung steckt</h2>
@@ -145,302 +99,35 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   </div>
 </section>
 
-<style>
-.rise{position:relative;height:240vh}
-.rise .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.rise img{position:absolute;width:min(84vmin,880px);aspect-ratio:1;object-fit:cover;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 92%,#0000 100%);mask-image:radial-gradient(closest-side,#000 92%,#0000 100%);will-change:transform,filter}
-.rise .halo{position:absolute;width:min(78vmin,820px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 120px 30px #dfe6ff2a,0 0 300px 80px #9fb6ff16;will-change:transform,opacity}
-.rise h2{position:relative;z-index:2;font-size:clamp(40px,7.5vw,104px);text-align:center;mix-blend-mode:difference;color:#fff;margin:0;will-change:opacity,transform}
-</style>
-<section class="rise" id="rise" aria-label="Mondaufgang">
-  <div class="stick"><div class="halo" id="halo"></div><img id="riseImg" src="mond-sq.jpg" alt="" aria-hidden="true"><h2 id="riseT">Der Mond geht auf</h2></div>
-</section>
-
-<style>
-.moon .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:center}
-.lens{position:relative;border-radius:16px;overflow:hidden;background:#000;cursor:none}
-.lens img{display:block;width:100%;height:auto}
-.lens .glass{position:absolute;width:190px;height:190px;border-radius:50%;border:2px solid #ffffffcc;box-shadow:0 20px 50px #000c;background:url(mond.jpg) no-repeat #000;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .25s}
-.lens.on .glass{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.hint{font-size:13px;color:var(--soft);margin-top:10px}
-@media(max-width:820px){.moon .wrap{grid-template-columns:minmax(0,1fr)}.lens{cursor:auto}}
-</style>
-<section class="band moon" id="mond">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="reveal">
-      <p class="kick">Unser Nachbar im Detail</p>
-      <h2>Krater für Krater</h2>
-      <p class="lead">Schärfe auf dem Mond entsteht aus vielen Einzelbildern, von denen nur die ruhigsten Momente zusammengesetzt werden. Fahr mit der Maus über das Bild – die Lupe zeigt die Krater dreifach vergrößert.</p>
+    <div class="reveal"><p class="kick">Entdecken</p><h2>Mehr von AstroIvan</h2></div>
+    <div class="go">
+      <a class="tile reveal" href="galerie.html"><img src="milchstrasse.jpg" alt="" loading="lazy"><span class="cap"><b>Galerie →</b><small>Alle Aufnahmen</small></span></a>
+      <a class="tile reveal" href="mond.html"><img src="mond-sq.jpg" alt="" loading="lazy"><span class="cap"><b>Mond →</b><small>Mondaufgang, Lupe und Mondflug</small></span></a>
+      <a class="tile reveal" href="ausruestung.html"><img src="teleskop.jpg" alt="" loading="lazy"><span class="cap"><b>Ausrüstung →</b><small>Teleskop, Montierung, Kameras</small></span></a>
     </div>
-    <div class="reveal">
-      <div class="lens" id="lens"><img src="mond.jpg" alt="Detailreiche Schwarz-Weiß-Aufnahme des Mondes"><div class="glass" id="glass"></div></div>
-      <p class="hint">Auf dem Handy antippen für die Vollbildansicht.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.vid{position:relative;margin-top:36px;border-radius:16px;overflow:hidden;background:#000}
-.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:14px;background:linear-gradient(#0000,#000c)}
-.vbar button{min-width:44px;height:44px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff18;color:#fff;font:600 14px Sora,sans-serif;padding:0 14px;cursor:pointer;backdrop-filter:blur(6px)}
-.prog{flex:1;height:4px;border-radius:2px;background:#ffffff30;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ha)}
-</style>
-<section class="band" id="mondflug" style="padding-top:0">
-  <div class="wrap reveal">
-    <p class="kick">Video</p>
-    <h2>Mondflug</h2>
-    <p class="lead">Ein Flug über die Mondoberfläche, erstellt aus meiner eigenen Aufnahme.</p>
-    <div class="vid">
-      <video id="video" src="mondflug.mp4" poster="mondflug-poster.jpg" playsinline muted loop preload="metadata"></video>
-      <div class="vbar"><button id="vPlay" type="button" aria-label="Abspielen oder pausieren">▶</button><div class="prog"><i id="vProg"></i></div><button id="vSound" type="button">Ton an</button></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.gear .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:start}
-.gphoto{all:unset;cursor:zoom-in;display:block;border-radius:16px;overflow:hidden;background:#000;position:sticky;top:96px}
-.gphoto img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.gphoto:hover img{transform:scale(1.03)}
-.gphoto:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.glist{display:grid;gap:28px;margin-top:32px}
-.ggroup h3{font-size:14px;color:var(--pink);font-weight:600;margin:0 0 6px}
-.ggroup dl{margin:0;display:grid;gap:0}
-.ggroup div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.ggroup dt{color:var(--soft)}.ggroup dd{margin:0;font-weight:600}
-.ggroup dd small{display:block;font-weight:300;color:var(--soft);font-size:14px}
-@media(max-width:820px){.gear .wrap{grid-template-columns:minmax(0,1fr)}.gphoto{position:static;max-width:420px}}
-@media(max-width:480px){.ggroup div{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style>
-<section class="band gear" id="ausruestung" style="padding-top:0">
-  <div class="wrap">
-    <button class="gphoto reveal" type="button" data-open="4"><img src="teleskop.jpg" alt="TS-Optics 8-Zoll-Newton-Teleskop auf einer Sky-Watcher EQ6-R Pro Montierung" loading="lazy"></button>
-    <div class="reveal">
-      <p class="kick">Ausrüstung</p>
-      <h2>Womit meine Bilder entstehen</h2>
-      <p class="lead">Ein lichtstarker Newton auf einer stabilen Montierung, eine gekühlte Farbkamera und präzises Guiding – gesteuert über den ASIAIR.</p>
-      <div class="glist">
-        <div class="ggroup"><h3>Optik</h3><dl>
-          <div><dt>Teleskop</dt><dd>TS-Optics Newton 8″<small>200 mm Öffnung · 800 mm Brennweite · f/4</small></dd></div>
-          <div><dt>Komakorrektor</dt><dd>Lacerta</dd></div>
-        </dl></div>
-        <div class="ggroup"><h3>Montierung & Steuerung</h3><dl>
-          <div><dt>Montierung</dt><dd>Sky-Watcher EQ6-R Pro</dd></div>
-          <div><dt>Steuerung</dt><dd>ZWO ASIAIR Plus</dd></div>
-        </dl></div>
-        <div class="ggroup"><h3>Kameras & Guiding</h3><dl>
-          <div><dt>Hauptkamera</dt><dd>ZWO ASI2600MC Pro<small>gekühlte Farbkamera</small></dd></div>
-          <div><dt>Guiding-Kamera</dt><dd>ZWO ASI120 Mini</dd></div>
-          <div><dt>Guiding</dt><dd>Off-Axis-Guider</dd></div>
-        </dl></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
-.contact p{color:var(--soft)}
-form{display:grid;gap:14px;background:#121728cc;border:1px solid var(--line);padding:clamp(18px,3vw,32px);border-radius:18px;backdrop-filter:blur(8px)}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,textarea,select{font:16px Sora,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #2a3150;background:#0a0d17;color:var(--ink);min-height:48px;width:100%}
-textarea{min-height:130px;resize:vertical}
-.ok{display:none;padding:14px;border-radius:10px;background:#2a1220;color:#ffd6e0}.ok.show{display:block}
-@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band contact" id="kontakt" style="padding-top:0">
-  <div class="wrap reveal">
-    <div>
-      <p class="kick">Kontakt</p>
-      <h2>Prints, Lizenzen & Anfragen</h2>
-      <p>Du möchtest eines meiner Bilder als Print, für eine Veröffentlichung nutzen oder einfach über Astrofotografie fachsimpeln? Schreib mir.</p>
-      <p><b style="color:var(--ink)">E-Mail:</b> <a href="mailto:ivanluka0112207@gmail.com">ivanluka0112207@gmail.com</a><br><b style="color:var(--ink)">Instagram:</b> <a href="https://www.instagram.com/astro_ivan18/" rel="noopener">@astro_ivan18</a></p>
-    </div>
-    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <input type="hidden" name="access_key" value="c3f9bc18-1ff1-47d9-8429-4a1736e4dda2">
-      <input type="hidden" name="subject" value="Neue Anfrage über die AstroIvan-Website">
-      <input type="hidden" name="from_name" value="AstroIvan Website">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <label>Name<input id="f-name" name="name" autocomplete="name"></label>
-      <label>E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      <label>Anliegen<select id="f-topic" name="anliegen"><option>Print kaufen</option><option>Bildlizenz</option><option>Etwas anderes</option></select></label>
-      <label>Nachricht<textarea id="f-msg" name="message"></textarea></label>
-      <button class="btn" type="submit">Nachricht senden</button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
   </div>
 </section>
 </main>
-
-<style>
-.gpage{padding-top:clamp(110px,14vw,170px)}
-.gpage[hidden]{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 28px}
-.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#12172880;color:var(--soft);font:400 15px Sora,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.tile{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
-.tile.wide{grid-column:1/-1;aspect-ratio:21/9}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.04)}
-.tile:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.tile .cap{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(#0000,#000c);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end}
-.tile .cap small{color:#c3c9de;font-size:13px}
-.tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;border-radius:50%;background:#ffffffe6;color:#0b0e18;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);padding-left:4px}
-.count{color:var(--soft);font-size:14px;margin-top:20px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{aspect-ratio:16/9}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.tile.wide{aspect-ratio:4/3}}
-</style>
-<section class="band gpage" id="galerie" hidden>
-  <div class="wrap">
-    <a class="more" href="#start">← Zurück zur Startseite</a>
-    <h1 style="font-size:clamp(38px,5.6vw,68px);margin-top:24px">Galerie</h1>
-    <p class="lead">Alle Aufnahmen auf einen Blick. Klick auf ein Bild für die Vollbildansicht – mit den Pfeiltasten oder per Wischen blätterst du weiter.</p>
-    <div class="chips" id="chips" role="group" aria-label="Galerie filtern"></div>
-    <div class="grid" id="grid"></div>
-    <p class="count" id="count"></p>
-  </div>
-</section>
-
-<style>
-#lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;color:var(--ink)}
-#lb::backdrop{background:#05060cf2}
-#lb .stage{position:absolute;inset:64px 72px 90px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-#lb img,#lb video{max-width:100%;max-height:calc(100vh - 154px);border-radius:10px;display:block;animation:fadeIn .4s ease}
-@keyframes fadeIn{from{opacity:0;transform:scale(.98)}}
-#lb .lbtn{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
-#lb .lbtn:hover{background:#ffffff28}
-#lbPrev{left:14px;top:50%;transform:translateY(-50%)}#lbNext{right:14px;top:50%;transform:translateY(-50%)}#lbX{right:14px;top:14px}
-#lb .info{position:absolute;left:0;right:0;bottom:22px;text-align:center;padding:0 16px}
-#lb .info small{color:var(--soft)}
-@media(max-width:600px){#lb .stage{inset:64px 10px 150px}#lb img,#lb video{max-height:calc(100vh - 214px)}#lbPrev,#lbNext{top:auto;bottom:16px;transform:none}#lb .info{bottom:84px}}
-</style>
-<dialog id="lb" aria-label="Vollbildansicht">
-  <div class="stage" id="lbStage"></div>
-  <button class="lbtn" id="lbX" type="button" aria-label="Schließen">×</button>
-  <button class="lbtn" id="lbPrev" type="button" aria-label="Vorheriges Bild">←</button>
-  <button class="lbtn" id="lbNext" type="button" aria-label="Nächstes Bild">→</button>
-  <div class="info"><b id="lbT"></b><br><small id="lbC"></small></div>
-</dialog>
-
-<style>
-footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-footer nav{display:flex;gap:20px}
-</style>
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> AstroIvan Astrophotography · Alle Bilder urheberrechtlich geschützt</span>
-    <nav><a href="#start">Impressum</a><a href="#start">Datenschutz</a></nav>
+    <nav><a href="kontakt.html">Kontakt</a><a href="https://www.instagram.com/astro_ivan18/" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
-
+<script src="site.js"></script>
 <script>
 {
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(pointer: fine)').matches;
-const $=id=>document.getElementById(id);
-
-/* Inhalte */
-const items=[
-  {src:'milchstrasse.jpg',t:'Sommermilchstraße',c:'Kroatien, 2026',cat:'Milchstraße',wide:true},
-  {src:'mond.jpg',t:'Der Mond',c:'21.11.2026',cat:'Mond'},
-  {src:'milchstrasse-roh.jpg',t:'Milchstraße – Rohbild',c:'Kroatien, 2026',cat:'Milchstraße'},
-  {video:'mondflug.mp4',src:'mondflug-poster.jpg',t:'Mondflug',c:'Video',cat:'Video'},
-  {src:'teleskop.jpg',t:'Mein Setup',c:'TS-Optics 8″ Newton auf EQ6-R Pro',cat:'Ausrüstung'}
-];
-
-
-/* Titel */
+const calm=window.ASTRO_CALM,$=id=>document.getElementById(id);
 const t=$('title');t.innerHTML=t.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.15+i*.1}s">${w}</span>`).join(' ');
-
-/* Navigation & Seiten */
-const nav=$('nav'),home=$('home'),gp=$('galerie');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40||!gp.hidden),{passive:true});
-function route(){const h=location.hash.slice(1),g=h==='galerie';
-  home.hidden=g;gp.hidden=!g;nav.classList.toggle('solid',g||scrollY>40);
-  nav.querySelectorAll('a[data-v]').forEach(a=>a.toggleAttribute('aria-current',g&&a.dataset.v==='galerie'));
-  if(g){scrollTo(0,0);if(!calm)gp.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
-  else if(h&&h!=='start'){requestAnimationFrame(()=>$(h)?.scrollIntoView())}else if(h==='start')scrollTo(0,0);
-  if(!g)onRise()}
-addEventListener('hashchange',route);
-
-/* Sterne im Hero */
 const cv=$('stars'),cx=cv.getContext('2d');let pts=[],W=0,H=0,f=0;
 function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);pts=Array.from({length:Math.round(W*H/11000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.4,p:Math.random()*6,s:Math.random()*.03+.01}))}
 const sro=new ResizeObserver(size);sro.observe(cv);
-if(!calm)(function frame(){f++;if(!home.hidden){cx.clearRect(0,0,W,H);for(const s of pts){cx.globalAlpha=(.5+.5*Math.sin(f*s.s+s.p))*.85;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}}requestAnimationFrame(frame)})();
-
-/* Einblenden */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* Vorher/Nachher */
+if(!calm)(function frame(){f++;cx.clearRect(0,0,W,H);for(const s of pts){cx.globalAlpha=(.5+.5*Math.sin(f*s.s+s.p))*.85;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}requestAnimationFrame(frame)})();
 const ba=$('ba'),baR=$('baR'),setX=v=>ba.style.setProperty('--x',v+'%');
 baR.addEventListener('input',()=>setX(baR.value));
 let demo=!calm;const bio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&demo){demo=false;let s=null;const go=ts=>{s??=ts;const p=(ts-s)/1800;if(p>1){setX(50);baR.value=50;return}const v=50+Math.sin(p*Math.PI*2)*28;setX(v);baR.value=v;requestAnimationFrame(go)};requestAnimationFrame(go)}},{threshold:.5});bio.observe(ba);
-
-/* Mondaufgang */
-const rise=$('rise'),ri=$('riseImg'),rh=$('halo'),rt=$('riseT');
-function onRise(){if(calm||home.hidden)return;const r=rise.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  const y=(1-Math.min(1,p*1.6))*70,s=.35+Math.min(1,p*1.4)*.75;
-  ri.style.transform=`translateY(${y}vh) scale(${s}) rotate(${-25+p*25}deg)`;ri.style.filter=`brightness(${.3+Math.min(1,p*1.5)*.8})`;
-  rh.style.transform=`translateY(${y}vh) scale(${s})`;rh.style.opacity=Math.min(1,p*1.5);
-  rt.style.opacity=p<.15?p/.15:p>.75?Math.max(0,(1-p)/.25):1;rt.style.transform=`scale(${1+p*.25})`}
-if(calm){rt.style.opacity=1}else addEventListener('scroll',onRise,{passive:true});
-
-/* Mond-Lupe */
-const lens=$('lens'),glass=$('glass'),Z=3;
-if(fine){lens.addEventListener('mousemove',e=>{const r=lens.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;glass.style.left=x+'px';glass.style.top=y+'px';glass.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;glass.style.backgroundPosition=`${-(x*Z-95)}px ${-(y*Z-95)}px`});
-  lens.addEventListener('mouseenter',()=>lens.classList.add('on'));lens.addEventListener('mouseleave',()=>lens.classList.remove('on'))}
-else lens.addEventListener('click',()=>openLb(1));
-
-/* Video */
-const v=$('video'),vp=$('vPlay'),vs=$('vSound'),pr=$('vProg');
-const sync=()=>{vp.textContent=v.paused?'▶':'❚❚'};
-vp.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
-v.addEventListener('click',()=>vp.click());v.addEventListener('play',sync);v.addEventListener('pause',sync);
-v.addEventListener('timeupdate',()=>{pr.style.width=(v.currentTime/v.duration*100||0)+'%'});
-vs.addEventListener('click',()=>{v.muted=!v.muted;vs.textContent=v.muted?'Ton an':'Ton aus';if(v.paused)v.play().catch(()=>{})});
-if(!calm){const vio=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(v.muted)v.play().catch(()=>{})}else v.pause()},{threshold:.5});vio.observe(v)}
-
-/* Galerie */
-const cats=['Alle',...new Set(items.map(i=>i.cat))];let cur='Alle',shown=[];
-function renderChips(){$('chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')}
-function renderGrid(){shown=items.map((it,i)=>i).filter(i=>cur==='Alle'||items[i].cat===cur);
-  $('grid').innerHTML=shown.map((i,n)=>{const it=items[i];return `<button class="tile reveal${it.wide&&cur==='Alle'?' wide':''}" type="button" data-i="${i}" style="transition-delay:${n*.08}s"><img src="${it.src}" alt="${it.t}" loading="lazy">${it.video?'<span class="play" aria-hidden="true">▶</span>':''}<span class="cap"><b>${it.t}</b><small>${it.c}</small></span></button>`}).join('');
-  $('grid').querySelectorAll('.reveal').forEach(el=>calm?el.classList.add('in'):io.observe(el));
-  $('count').textContent=shown.length+(shown.length===1?' Aufnahme':' Aufnahmen')}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderChips();renderGrid()});
-renderChips();renderGrid();
-
-/* Vollbild mit Blättern */
-const lb=$('lb'),stage=$('lbStage');let li=0,list=[];
-function show(){const it=items[list[li]];stage.innerHTML=it.video?`<video src="${it.video}" poster="${it.src}" controls autoplay playsinline></video>`:`<img src="${it.src}" alt="${it.t}">`;$('lbT').textContent=it.t;$('lbC').textContent=`${it.c} · ${li+1} / ${list.length}`}
-function openLb(i,from){list=from||items.map((x,k)=>k);li=Math.max(0,list.indexOf(i));show();lb.showModal()}
-const step=d=>{li=(li+d+list.length)%list.length;show()};
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openLb(+b.dataset.i,shown)});
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.open)));
-$('lbPrev').addEventListener('click',()=>step(-1));$('lbNext').addEventListener('click',()=>step(1));$('lbX').addEventListener('click',()=>lb.close());
-lb.addEventListener('close',()=>{stage.innerHTML=''});
-lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
-addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-let sx0=null;stage.addEventListener('pointerdown',e=>{sx0=e.clientX});stage.addEventListener('pointerup',e=>{if(sx0!==null&&Math.abs(e.clientX-sx0)>50)step(e.clientX<sx0?1:-1);sx0=null});
-
-/* Kontakt */
-$('year').textContent=new Date().getFullYear();
-const form=$('form'),ok=$('ok');
-form.addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-mail').value.trim(),msg=$('f-msg').value.trim();ok.classList.add('show');
-  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!msg){ok.textContent='Bitte Name, eine gültige E-Mail und eine Nachricht ausfüllen.';return}
-  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Wird gesendet …';ok.textContent='';
-  fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
-    .then(r=>r.json()).then(d=>{if(!d.success)throw new Error(d.message||'Fehler');ok.textContent='Danke, '+n+'! Deine Nachricht ist angekommen – ich melde mich bald.';form.reset()})
-    .catch(()=>{if(/^https?:$/.test(location.protocol)){let rd=form.querySelector('[name=redirect]');if(!rd){rd=document.createElement('input');rd.type='hidden';rd.name='redirect';form.appendChild(rd)}rd.value=location.href.split('#')[0]+'#kontakt';ok.textContent='Wird gesendet …';try{form.submit();return}catch(e){}}
-      ok.textContent='Die Nachricht konnte gerade nicht gesendet werden. Bitte schreib mir direkt an ivanluka0112207@gmail.com oder auf Instagram: @astro_ivan18'})
-    .finally(()=>{btn.disabled=false;btn.textContent='Nachricht senden'})});
-
-route();onRise();
 }
 </script>
 </body>
