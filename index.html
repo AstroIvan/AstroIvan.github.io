@@ -213,7 +213,7 @@ textarea{min-height:130px;resize:vertical}
       <p class="kick">Kontakt</p>
       <h2>Prints, Lizenzen & Anfragen</h2>
       <p>Du möchtest eines meiner Bilder als Print, für eine Veröffentlichung nutzen oder einfach über Astrofotografie fachsimpeln? Schreib mir.</p>
-      <p><b style="color:var(--ink)">Instagram:</b> <a href="https://www.instagram.com/astro_ivan18/" rel="noopener">@astro_ivan18</a></p>
+      <p><b style="color:var(--ink)">E-Mail:</b> <a href="mailto:ivanluka0112207@gmail.com">ivanluka0112207@gmail.com</a><br><b style="color:var(--ink)">Instagram:</b> <a href="https://www.instagram.com/astro_ivan18/" rel="noopener">@astro_ivan18</a></p>
     </div>
     <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="c3f9bc18-1ff1-47d9-8429-4a1736e4dda2">
@@ -394,7 +394,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.
   fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
     .then(r=>r.json()).then(d=>{if(!d.success)throw new Error(d.message||'Fehler');ok.textContent='Danke, '+n+'! Deine Nachricht ist angekommen – ich melde mich bald.';form.reset()})
     .catch(()=>{if(/^https?:$/.test(location.protocol)){let rd=form.querySelector('[name=redirect]');if(!rd){rd=document.createElement('input');rd.type='hidden';rd.name='redirect';form.appendChild(rd)}rd.value=location.href.split('#')[0]+'#kontakt';ok.textContent='Wird gesendet …';try{form.submit();return}catch(e){}}
-      ok.textContent='Die Nachricht konnte gerade nicht gesendet werden. Bitte schreib mir direkt auf Instagram: @astro_ivan18'})
+      ok.textContent='Die Nachricht konnte gerade nicht gesendet werden. Bitte schreib mir direkt an ivanluka0112207@gmail.com oder auf Instagram: @astro_ivan18'})
     .finally(()=>{btn.disabled=false;btn.textContent='Nachricht senden'})});
 
 route();onRise();
